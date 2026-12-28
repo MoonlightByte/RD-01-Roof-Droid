@@ -1,0 +1,4 @@
+(version 1)
+(rule "UVLO open-drain enable to low-voltage copper"
+ (condition "(A.NetName == 'INPUT_ENABLE' && B.NetName != 'INPUT_ENABLE' && B.NetName != 'PD_FUSED' && B.NetName != 'PD_RAW' && B.NetName != '' && B.NetName != 'unconnected-*') || (B.NetName == 'INPUT_ENABLE' && A.NetName != 'INPUT_ENABLE' && A.NetName != 'PD_FUSED' && A.NetName != 'PD_RAW' && A.NetName != '' && A.NetName != 'unconnected-*')")
+ (constraint clearance (min 0.5mm)))

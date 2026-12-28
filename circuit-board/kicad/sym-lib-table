@@ -1,0 +1,4 @@
+(sym_lib_table
+ (version 7)
+ (lib (name "RD01")(type "KiCad")(uri "${KIPRJMOD}/RD01.kicad_sym")(options "")(descr "Carrier socket boundary symbols; actual pin maps checked separately"))
+)

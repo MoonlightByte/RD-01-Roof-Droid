@@ -1,0 +1,57 @@
+Reference,Part,Maker part number,Quantity,Mouser number,Shop page
+U1,Raspberry Pi Pico SC0915 flat,SC0915,1,358-SC0915,https://www.mouser.com/en/ProductDetail/Raspberry-Pi/SC0915
+U2,PTN78060W 12.002V 3A,PTN78060WAH,1,595-PTN78060WAH,https://www.mouser.com/en/ProductDetail/Texas-Instruments/PTN78060WAH
+U3,R-78K5.0-1.0 5V 1A,R-78K5.0-1.0,1,919-R-78K5.0-1.0,https://www.mouser.com/en/ProductDetail/RECOM-Power/R-78K5.0-1.0
+U4,TMC2209 BTT1.3 / SilentStepStick v2.x,TMC2209SILENTSTEPSTICK,1,,https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/TMC2209SILENTSTEPSTICK/10232488
+J2,JST XH 4,B4B-XH-A,1,306-B4BXHALFSN,https://www.digikey.com/en/products/detail/jst-sales-america-inc/B4B-XH-A/1651047
+J5,JST XH 4,B4B-XH-A,1,306-B4BXHALFSN,https://www.digikey.com/en/products/detail/jst-sales-america-inc/B4B-XH-A/1651047
+J6,JST XH 8,B8B-XH-A,1,306-B8BXHALFSN,https://www.mouser.co.uk/ProductDetail/JST-Commercial/B8B-XH-ALFSN?qs=cdbOS8ANM9BH5EQDjBduyA%3D%3D
+J1,20V DC input1+2GND,1711725,1,651-1711725,https://www.mouser.com/en/ProductDetail/Phoenix-Contact/1711725?qs=F79NelsxgYFLEb9U5DotcA%3D%3D
+F1,5A MINI on3544-2,3544-2,1,534-3544-2,https://www.digikey.com/en/products/detail/keystone-electronics/3544-2/316029
+C1,470uF35V105C ZLH,35ZLH470MEFC10X16,1,232-35ZLH470MEFC10X16,https://www.mouser.com/en/ProductDetail/Rubycon/35ZLH470MEFC10X16
+C2,470uF35V105C ZLH,35ZLH470MEFC10X16,1,232-35ZLH470MEFC10X16,https://www.mouser.com/en/ProductDetail/Rubycon/35ZLH470MEFC10X16
+D1,SMBJ20A unidirectional,SMBJ20A-13-F,1,621-SMBJ20A-13-F,https://www.digikey.com/en/products/detail/diodes-incorporated/SMBJ20A-13-F/814696
+R1,1k,RC0805FR-071KL,1,603-RC0805FR-071KL,https://www.mouser.jp/en/ProductDetail/YAGEO/RC0805FR-071KL?qs=1ogmaHw32WJjeGY0DHXakQ%3D%3D
+R2,10k,RC0805FR-0710KL,1,603-RC0805FR-0710KL,https://www.newark.com/yageo/rc0805fr-0710kl/res-thick-film-10k-1-0-125w-0805/dp/05M4535
+R5,100R,RC0805FR-07100RL,1,603-RC0805FR-07100RL,https://www.digikey.com/en/products/detail/yageo/RC0805FR-07100RL/727543
+R6,10k,RC0805FR-0710KL,1,603-RC0805FR-0710KL,https://www.newark.com/yageo/rc0805fr-0710kl/res-thick-film-10k-1-0-125w-0805/dp/05M4535
+Q1,Lamp low-side NMOS,SI2300DS-T1-GE3,1,781-SI2300DS-T1-GE3,https://www.mouser.com/en/ProductDetail/Vishay-Siliconix/SI2300DS-T1-GE3
+R7,4.7k,RC0805FR-074K7L,1,603-RC0805FR-074K7L,https://eu.mouser.com/en/ProductDetail/YAGEO/RC0805FR-074K7L?qs=sGAEpiMZZMtlubZbdhIBIDa%2FhYjOd3Y%252B7hgy2Q9kHw0%3D
+R8,4.7k,RC0805FR-074K7L,1,603-RC0805FR-074K7L,https://eu.mouser.com/en/ProductDetail/YAGEO/RC0805FR-074K7L?qs=sGAEpiMZZMtlubZbdhIBIDa%2FhYjOd3Y%252B7hgy2Q9kHw0%3D
+H1,M3 NPTH,NPTH3.2,1,,
+H2,M3 NPTH,NPTH3.2,1,,
+H3,M3 NPTH,NPTH3.2,1,,
+H4,M3 NPTH,NPTH3.2,1,,
+H5,M3 NPTH,NPTH3.2,1,,
+H6,M3 NPTH,NPTH3.2,1,,
+H7,M3 NPTH,NPTH3.2,1,,
+H8,M3 NPTH,NPTH3.2,1,,
+J7,HOME Hall:1=3V3 2=GND 3=OUT,BM03B-GHS-TBT,1,,https://www.digikey.com/en/products/detail/jst-sales-america-inc/BM03B-GHS-TBT/807801
+R9,10k,RC0805FR-0710KL,1,603-RC0805FR-0710KL,https://www.newark.com/yageo/rc0805fr-0710kl/res-thick-film-10k-1-0-125w-0805/dp/05M4535
+R10,1k,RC0805FR-071KL,1,603-RC0805FR-071KL,https://www.mouser.jp/en/ProductDetail/YAGEO/RC0805FR-071KL?qs=1ogmaHw32WJjeGY0DHXakQ%3D%3D
+C3,10nF,C0805C103J5GACTU,1,80-C0805C103J5G,https://eu.mouser.com/en/ProductDetail/KEMET/C0805C103J5GACTU?qs=U0WCSYU1dIeLSTYJoIa1nQ%3D%3D
+C4,100nF,C0805C104K5RACTU,1,80-C0805C104K5R,https://www.mouser.com/en/ProductDetail/KEMET/C0805C104K5RACTU?qs=Pc30aiB8zWUISNb2Qeyxfw%3D%3D
+D2,ESD321 OUT,ESD321DYAR,1,595-ESD321DYAR,https://www.mouser.com/en/c/semiconductors/discrete-semiconductors/diodes-rectifiers/transient-voltage-suppression-diodes-tvs/?series=ESD321
+D3,ESD321 3V3,ESD321DYAR,1,595-ESD321DYAR,https://www.mouser.com/en/c/semiconductors/discrete-semiconductors/diodes-rectifiers/transient-voltage-suppression-diodes-tvs/?series=ESD321
+U6,UVLO 0.8V 5% OD,TPS3760A015DYYR,1,595-TPS3760A015DYYR,https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPS3760A015DYYR?qs=iLKYxzqNS756gh7vGQ7d7A%3D%3D
+R11,100k 0.1%25ppm,RT0805BRD07100KL,1,603-RT0805BRD07100KL,https://www.newark.com/yageo/rt0805brd07100kl/chip-res-smd-100k-0-1-125mw/dp/49AK4508
+R12,4.99k 0.1%25ppm,RT0805BRD074K99L,1,603-RT0805BRD074K99L,https://www.mouser.com/en/ProductDetail/YAGEO/RT0805BRD074K99L?qs=%2Ff7pOCXLR5fmurr9FJKScQ%3D%3D
+C5,100nF50V,C0805C104K5RACTU,1,80-C0805C104K5R,https://www.mouser.com/en/ProductDetail/KEMET/C0805C104K5RACTU?qs=Pc30aiB8zWUISNb2Qeyxfw%3D%3D
+C6,10nF50V,C0805C103J5GACTU,1,80-C0805C103J5G,https://eu.mouser.com/en/ProductDetail/KEMET/C0805C103J5GACTU?qs=U0WCSYU1dIeLSTYJoIa1nQ%3D%3D
+JP_A,OPEN BTT PIN4,PCB-SOLDER-BRIDGE-OPEN,1,,
+JP_B,OPEN SSS PIN5,PCB-SOLDER-BRIDGE-OPEN,1,,
+C_VM,100uF25V HYBRID,EEH-ZK1E101UP,1,667-EEH-ZK1E101UP,https://my.mouser.com/en/ProductDetail/Panasonic-Industry/EEH-ZK1E101UP?qs=sGAEpiMZZMvR1wrj203KOIBOOW3024qOQciwEmCThd9kxZ4dwRpvIA%3D%3D
+C7,100uF25V FK,EEE-FK1E101XP,1,667-EEE-FK1E101XP,https://www.mouser.com/en/ProductDetail/Panasonic-Industry/EEE-FK1E101XP?qs=qE6bgDGEOCsW6NVslB4juQ%3D%3D
+C8,100uF25V FK,EEE-FK1E101XP,1,667-EEE-FK1E101XP,https://www.mouser.com/en/ProductDetail/Panasonic-Industry/EEE-FK1E101XP?qs=qE6bgDGEOCsW6NVslB4juQ%3D%3D
+R13,732R 0.1%25ppm,ERA-6AEB7320V,1,667-ERA-6AEB7320V,https://industrial.panasonic.com/ww/products/pt/high-precision-chip-resistors/models/ERA6AEB7320V
+C9,4.7uF50V X7R,UMK325B7475KM-P,1,963-UMK325B7475KM-P,https://my.mouser.com/en/ProductDetail/TAIYO-YUDEN/UMK325B7475KM-P?qs=sGAEpiMZZMsh%252B1woXyUXj0ABNAb8d%252BWQOzVpXbBqSFE%3D
+C11,47uF25V FK,EEE-FK1E470P,1,667-EEE-FK1E470P,https://www.mouser.com/en/ProductDetail/Panasonic-Industry/EEE-FK1E470P?qs=qE6bgDGEOCtJSDuvT83sng%3D%3D
+F1:FUSE,0297005.U,0297005.U,1,576-0297005.U,https://www.digikey.com/en/products/filter/fuses/blade-miniature/139
+DIRECT_POST_STOCK,PH1-40-UA,PH1-40-UA,2,737-PH1-40-UA,https://www.mouser.com/en/ProductDetail/Adam-Tech/PH1-40-UA?qs=hGMgIFkGlW2D25ICIFXh7A%3D%3D
+HEAD:5V,TSR 3-2450N,TSR 3-2450N,1,495-TSR3-2450N,https://www.mouser.com/en/ProductDetail/TRACO-Power/TSR-3-2450N?qs=7%2F6SraaimPRZgUGX3XEenw%3D%3D
+PD_MODULE,5807,5807,1,,https://www.digikey.com/en/products/detail/adafruit-industries-llc/5807/21839778
+HEAD:CIN,EEE-FK1E470P,EEE-FK1E470P,1,667-EEE-FK1E470P,https://www.mouser.com/en/ProductDetail/Panasonic-Industry/EEE-FK1E470P?qs=qE6bgDGEOCtJSDuvT83sng%3D%3D
+HEAD:COUT,MSASU32MAB7106KPNA01,MSASU32MAB7106KPNA01,1,963-MSASU32MAB7106KP,https://www.mouser.com/en/ProductDetail/TAIYO-YUDEN/MSASU32MAB7106KPNA01?qs=tlsG%2FOw5FFjTXsixwBjbwQ%3D%3D
+R14,1k,RC0805FR-071KL,1,603-RC0805FR-071KL,https://www.mouser.jp/en/ProductDetail/YAGEO/RC0805FR-071KL?qs=1ogmaHw32WJjeGY0DHXakQ%3D%3D
+R15,1k,RC0805FR-071KL,1,603-RC0805FR-071KL,https://www.mouser.jp/en/ProductDetail/YAGEO/RC0805FR-071KL?qs=1ogmaHw32WJjeGY0DHXakQ%3D%3D
+D4,1A20V low-VF USB blocking Schottky SOD123W,"PMEG2010ER,115",1,771-PMEG2010ER115,https://www.mouser.co.uk/en/ProductDetail/Nexperia/PMEG2010ER115?qs=LMSg3oBIm%2FjLN28PGE8ULg%3D%3D

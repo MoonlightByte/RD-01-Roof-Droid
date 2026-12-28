@@ -1,0 +1,7 @@
+* text=auto
+*.stl binary
+*.zip binary
+*.pdf binary
+*.png binary
+*.kicad_* -text
+*.kicad_mod -text
