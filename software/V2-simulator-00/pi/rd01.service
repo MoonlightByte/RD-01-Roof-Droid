@@ -1,0 +1,15 @@
+[Unit]
+Description=RD01 droid software (droid SIMULATED, car link real)
+After=bluetooth.target network-online.target
+
+[Service]
+WorkingDirectory=%h/rd01/V2-simulator-00
+Environment=RD01_CAMERA_DIR=%t/rd01-camera
+Environment=RD01_CAR=real RD01_SIM_HOST=0.0.0.0 RD01_ALLOW_HOST=PI_ADDRESS,rd01-pi.local,rd01-pi
+ExecStartPre=-/usr/bin/bluetoothctl power on
+ExecStart=%h/node/bin/node src/server.mjs
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

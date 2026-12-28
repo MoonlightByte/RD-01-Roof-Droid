@@ -1,0 +1,13 @@
+[Unit]
+Description=RD01 bounded Pi health history
+
+[Service]
+ExecStart=/usr/bin/python3 %h/rd01/V2-simulator-00/pi/healthlog.py
+Restart=on-failure
+RestartSec=60
+UMask=0077
+Nice=10
+TimeoutStopSec=10
+
+[Install]
+WantedBy=default.target

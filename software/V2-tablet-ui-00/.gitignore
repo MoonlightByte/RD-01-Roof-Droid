@@ -1,0 +1,13 @@
+# Bundled images are inputs to the station and the Android build.
+!public/rd01.webp
+!public/portrait.webp
+!public/relief.webp
+!public/vehicle.webp
+!public/socal-*.bin
+!public/nav-instruments.png
+!public/deck-grid.png
+tools/__pycache__/
+
+# Approved opening views used for map reviews.
+!test/maps-0.15.0/2d.png
+!test/maps-0.15.0/3d.png

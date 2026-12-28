@@ -5,3 +5,4 @@
 *.png binary
 *.kicad_* -text
 *.kicad_mod -text
+software/** -text

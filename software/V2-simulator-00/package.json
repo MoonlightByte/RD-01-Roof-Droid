@@ -1,0 +1,13 @@
+{
+  "name": "rd01-v2-simulator",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SIMULATION ONLY: emulated RP2040 running the RD01 v2 firmware image with modelled driver, motor, Hall sensor, lamp and slip-ring link.",
+  "engines": {"node": ">=20.13"},
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {"rp2040js": "1.4.1"}
+}

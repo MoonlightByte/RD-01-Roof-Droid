@@ -1,0 +1,38 @@
+{
+  "scope": "RD01 mechanical only",
+  "assembly": "RD01 prototype, single Hall magnet, lamps not installed",
+  "observed_by": "Owner / builder, 2026-12-15",
+  "acceptance": "Owner excludes independent instrument readings on this assembly. No electrical, thermal or road qualification.",
+  "lamps_installed": false,
+  "lamps_allowed": false,
+  "wiring_retained": true,
+  "assembled_clearance": true,
+  "design_commit": "6e471b6dd5cae84f9c95222e78603372032ae8bb",
+  "nominal_forward_deg": 0,
+  "vehicle_yaw_measured_deg": null,
+  "reference": "Hall window midpoint, clockwise positive viewed from above",
+  "clockwise_positive": true,
+  "turns": 9,
+  "flow_pairs": 221,
+  "pulses_per_turn": 9680,
+  "pinion_teeth_inferred": 20,
+  "history": {
+    "revision": 3,
+    "boot": "b99b3396",
+    "centre": 5813,
+    "driver_samples": 261,
+    "requested_run_mA": 500,
+    "requested_hold_mA": 300
+  },
+  "unmeasured": {
+    "forward_errors_deg": null,
+    "uncertainty_deg": null,
+    "run_phase_rms_A": null,
+    "hold_phase_rms_A": null,
+    "turning_available_Nm": null,
+    "holding_available_Nm": null,
+    "peak_reaction_Nm": null,
+    "motor_peak_C": null,
+    "driver_peak_C": null
+  }
+}

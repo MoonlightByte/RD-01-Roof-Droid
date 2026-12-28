@@ -1,0 +1,13 @@
+[Unit]
+Description=RD01 AI Camera (real camera, droid SIMULATED)
+After=rd01.service
+
+[Service]
+WorkingDirectory=%h/rd01/V2-simulator-00
+Environment=RD01_CAMERA_DIR=%t/rd01-camera RD01_CAMERA_FPS=5
+ExecStart=%h/node/bin/node pi/camera.mjs
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

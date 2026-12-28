@@ -1,0 +1,499 @@
+/* RD01 flight deck. 1 rem is a unit on the approved 1440 x 900 artboard. */
+:root{font-size:min(.069444445vw,.111111112vh);--text:#fff0d9;--bg:#020b12;--dim:#acc8da;--glow:#8adeff;--line:#315f7f;--amber:#ffb125;--ok:#74f1db;--red:#ff876e;
+ --cut:polygon(0 17rem,17rem 0,calc(100% - 17rem) 0,100% 17rem,100% calc(100% - 17rem),calc(100% - 17rem) 100%,17rem 100%,0 calc(100% - 17rem));
+ --key:polygon(0 9rem,9rem 0,calc(100% - 9rem) 0,100% 9rem,100% calc(100% - 9rem),calc(100% - 9rem) 100%,9rem 100%,0 calc(100% - 9rem))}
+body.deck{--gap:18rem;--edge:var(--line);--radius:10rem;--deck:#051521;--base:linear-gradient(118deg,#071926,#030d15 62%,#051723);
+ background:#04111d url(/deck-grid.png) center/100% 100% no-repeat;
+ font:22rem Arial,Roboto,sans-serif;color:var(--text);font-variant-numeric:tabular-nums;grid-template-rows:70rem minmax(0,1fr) auto 86rem!important;padding:8rem 30rem 17rem;gap:9rem}
+.deck .rim{position:fixed;width:100%;height:100%;inset:0;pointer-events:none;z-index:3}
+.deck header{grid-row:1;display:flex;position:relative;gap:19rem;border:0;padding:5rem 8rem 0}
+.deck main{grid-row:2; margin:5rem 0 0}
+.deck nav{grid-row:4}
+.deck #statusbar{grid-row:3;min-height:34rem;border-radius:7rem;color:var(--text);background:#04121e;font-size:18rem;overflow:hidden}
+.deck #statusbar.warn{background:#271710;border-color:#cb8345}
+.deck #statusbar span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deck header .brand{display:flex;align-items:center;gap:11rem;letter-spacing:2rem;color:var(--text);font-weight:bold;font-size:34rem}
+.deck header #brand-name,.deck .pilot-mark,.deck #pilot-time{display:block}
+.deck header #brand-name{color:var(--text);font-weight:700}
+.deck .pilot-mark{width:42rem;height:42rem;color:var(--glow)}
+.deck #pilot-time{font-size:23rem;font-weight:bold;min-width:auto}
+.deck .where{min-width:0}.deck .right{margin-left:auto;gap:12rem;white-space:nowrap}
+.deck header #screen-name{position:absolute;left:50%;transform:translateX(-50%);font-weight:bold;font-size:23rem;letter-spacing:6rem;text-indent:6rem;display:flex;align-items:center;gap:20rem;color:var(--text);padding:0;border:0}
+.deck #screen-name:before,.deck #screen-name:after{content:"";height:11rem;width:37rem;transform:skewX(-26deg);background:linear-gradient(90deg,#e99025 0 34%,transparent 34% 43%,#ffeedc 43% 67%,transparent 67% 76%,#ffeedc 76%)}
+.deck #screen-name:after{transform:skewX(-26deg) scaleX(-1)}
+.deck .mode,.deck header .chip,.deck header #connection{font-size:15rem;letter-spacing:.8rem;font-weight:bold;border-radius:6rem;min-height:44rem;display:flex;align-items:center;padding:0 9rem}
+.deck header #connection,.deck header .chip{border:0;padding:0;font-size:14rem}
+.deck .chip.monitor{display:none}
+.deck #mode{border:0;border-left:1px solid #457690;border-radius:0;font-size:16rem;letter-spacing:1.3rem;color:var(--glow);background:transparent;padding-left:16rem;opacity:1}
+.deck #mode:before{content:"";width:9rem;height:9rem;border-radius:50%;background:currentColor;margin-right:10rem;box-shadow:0 0 9rem currentColor}
+.deck #mode.asleep{color:var(--amber)}
+.deck #talk,.deck #sound{font-size:15rem;color:var(--text);border:0}
+.deck #talk.off,.deck #sound.off{color:var(--amber)}
+body.deck:not(.nav-open) #mini{height:56rem;width:101rem;min-width:101rem;border:1px solid #62aed1;border-radius:8rem}
+.deck:not(.nav-open) #mini #live{display:none}
+body.deck nav,body.deck.monitor.preview nav{position:relative;display:flex;background:#050e16;padding:6rem;gap:4rem;isolation:isolate}
+body.deck:not(.nav-open) nav{clip-path:var(--cut);background:#407797}
+body.deck:not(.nav-open) nav:before{content:"";position:absolute;inset:1.7rem;clip-path:inherit;background:#030b12;z-index:-1}
+.deck nav .tabs{flex:1;background:none;border:0;border-radius:0;min-width:0}
+body.deck nav .tabs button{display:flex;align-items:center;justify-content:center;gap:9rem;flex-direction:row;letter-spacing:.7rem;color:#c1d8e9;border:0;font-size:18rem;position:relative;font-weight:bold}
+body.deck nav .tabs .glyph{display:block;width:28rem;height:28rem}
+body.deck nav .tabs button+button:before{content:"";height:34rem;width:1px;background:#234358;position:absolute;left:0;top:calc(50% - 17rem)}
+body.deck nav .tabs button.sel{color:#ffbd44;clip-path:var(--key);background:#ffb535;text-shadow:0 0 11rem #ff950049;isolation:isolate;border-radius:0;box-shadow:none}
+body.deck nav .tabs button.sel:before{content:"";position:absolute;inset:2rem;width:auto;height:auto;background:linear-gradient(0deg,#593509,#241904);clip-path:inherit;z-index:-1;box-shadow:inset 0 0 19rem #ff9c0038}
+.deck nav .tabs button.sel:after{display:none}
+/* Both states occupy the original power slot. No tab or camera reflow. */
+.deck #behavior-stop,.deck #deck-power{
+  --signal:#63f0ac;--fill:#083c29;display:flex;justify-content:center;align-items:center;
+  color:var(--signal);border:0;border-radius:0;flex:0 0 170rem;width:170rem;gap:8rem;
+  font-size:18rem;font-weight:bold;letter-spacing:0;line-height:1.1;padding:0;position:relative;
+  isolation:isolate;clip-path:var(--key);background:var(--signal)
+}
+.deck :is(#behavior-stop,#deck-power):before{content:"";position:absolute;inset:2rem;clip-path:inherit;z-index:-1;background:linear-gradient(#071712,var(--fill));box-shadow:inset 0 0 18rem #ffffff0d}
+.deck #deck-power[data-tone="off"]{--signal:#ffbd44;--fill:#593509}
+.deck #deck-power[data-tone="issue"]{--signal:#ff8773;--fill:#561d17}
+.deck #deck-power[data-tone="idle"]{--signal:#9fbccc;--fill:#142433}
+.deck :is(#behavior-stop,#deck-power) .glyph{width:24rem;height:24rem;flex:none}
+.deck :is(#behavior-stop,#deck-power) :is(span,b,small){display:block;white-space:nowrap}
+.deck :is(#behavior-stop,#deck-power) small{font-size:15rem;font-weight:550;letter-spacing:0;margin-top:5rem}
+.deck #behavior-stop:active,.deck #deck-power:active{filter:brightness(1.4)}
+.deck #behavior-stop:not([hidden])+#deck-power,.deck:not(.monitor) #deck-power{display:none}
+.deck:not(.monitor) nav .tabs button{flex-direction:column;font-size:16rem;gap:5rem}
+.deck:not(.monitor) nav .always{width:150rem;gap:4rem}.deck:not(.monitor) nav .halt{width:218rem;font-size:21rem}
+body.deck.monitor.nav-open nav{position:static;clip-path:none;isolation:auto}
+body.deck.monitor.nav-open #behavior-stop{position:fixed;z-index:29;top:24%;left:2%;height:70rem}
+.deck .page{gap:19rem}
+.deck :is(.panel,.apad,.mapbox,#atlas-quiet,.starfield){border:none;border-radius:0;clip-path:var(--cut);background:linear-gradient(118deg,#82d9fa,#326e93 34%,#376c88 69%,#77cced);isolation:isolate;position:relative;box-shadow:none}
+.deck :is(.panel,.apad,.mapbox,#atlas-quiet,.starfield):before{content:"";position:absolute;inset:1.7rem;clip-path:inherit;background:var(--base);z-index:-1;box-shadow:inset 0 0 40rem #0a406026}
+.deck .panel{padding:23rem}
+.deck .col{gap:13rem}
+.deck .page :is(.btn,.arow>button,.apad button,.comm-actions button,.mode,.toggle,.behavior-modes button,#pilot-queries button,#reconnect-bridge button,#fleet-launch){
+ border-radius:9rem;font-weight:600;letter-spacing:0;font-size:20rem;min-width:0;padding:9rem 13rem;border:1.5rem solid #497d99;background:linear-gradient(120deg,#0d283b,#061724);color:var(--text)}
+.deck .page :is(button.primary,#pilot-call,#pilot-yes,#behavior-start,#set-route,#save-ev,#spot-set,#play-blockade,#pair-form button,#behavior-arm,#head-home){background:linear-gradient(#ffc14b,#ffa00b);color:#18100a;border-color:#ffd78c}
+.deck main button:disabled{opacity:.49}
+.deck .page button:enabled:active,.deck button:focus-visible{outline:3rem solid #ffca75;outline-offset:-4rem;filter:brightness(1.2)}
+.deck .page .rows{font-size:22rem;border:0}
+.deck .rows dt,.deck .rows dd{padding:11rem 4rem;font-size:20rem;letter-spacing:0;border-color:#224259}
+.deck .rows dt{color:var(--dim)}.deck .rows dd{text-align:right;font-weight:600}
+.deck .msg,.deck .tab,.deck .pill{background:#0a2030;border-color:#336989}
+.deck .tab{border:none;background:none;color:var(--glow);padding:0;font-size:19rem}
+.deck .pill{font-size:17rem;padding:8rem 12rem;border-radius:8rem;letter-spacing:1rem}
+.deck .pill.bad{background:#2a1717;color:#ff987c;border-color:#af6542}
+.deck .foot{font-size:19rem;line-height:1.28;font-style:normal}
+.deck .meter{background:#16354b}.deck .meter i{background:var(--amber)}
+
+/* Bridge: the full camera sensor fits without cropping. */
+.deck #p-bridge{grid-template-columns:minmax(0,1.82fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) 157rem;gap:18rem 20rem}
+.deck #flight-camera,.deck #pilot-actions,.deck #bridge-info,.deck #instruments{padding:2rem;position:relative;isolation:isolate;border:0;border-radius:0;clip-path:var(--cut);background:#8adeff;min-width:0}
+.deck #flight-camera:before,.deck #pilot-actions:before,.deck #bridge-info:before,.deck #instruments:before{content:"";position:absolute;inset:2rem;background:linear-gradient(115deg,#061521,#01070b 65%,#041520);clip-path:inherit;z-index:-1}
+.deck #flight-camera #bridge-camera{clip-path:var(--cut);border:0;background:#010407}
+.deck #bridge-info{padding-top:1px;gap:0;overflow:hidden;grid-template-rows:minmax(0,1.14fr) minmax(0,1fr);clip-path:polygon(0 17rem,17rem 0,calc(100% - 17rem) 0,100% 17rem,100% 100%,0 100%);margin-bottom:-19rem}
+.deck #bridge-info #aft{border:none;background:#010509;border-radius:0;clip-path:inherit;border-bottom:1px solid #377194}
+.deck #bridge-info #aft .big{position:absolute;display:grid;place-items:center;inset:0;width:100%;height:100%}
+.deck #bridge-info #aft .droid{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);width:min(113cqw,208cqh);height:auto;aspect-ratio:20/11;max-height:none;background-image:url(/portrait.webp);background-size:500% 500%;background-position:50% 50%;filter:none}
+.deck #aft{--beam:#89b4de;--core:#edf6ff}
+.deck #aft[data-eye=drive]{--core:#61d8ff;--beam:#005aff}
+.deck #aft[data-eye=sentry]{--core:#ff8063;--beam:#ff1b05}
+.deck #aft[data-eye=desk]{--core:#9dfcff;--beam:#00a6da}
+.deck #aft .droid:after{width:14%;background:radial-gradient(#fff 0%,var(--core) 8%,var(--beam) 22%,transparent 64%);mix-blend-mode:screen;opacity:.94;filter:none}
+.deck #aft.speaking .droid:after{width:16%;opacity:calc(.55 + var(--shine) * .45)}
+.deck #aft[data-eye=offline] .droid:after{opacity:0}
+.deck #eye-tag{position:absolute;left:16rem;top:12rem;z-index:1;color:var(--core);font-size:14rem;text-transform:uppercase;font-weight:bold;letter-spacing:1.6rem}
+.deck #p-bridge .comms{border:0;border-top:1px solid #234660;border-radius:0;background:none;padding:20rem 24rem 21rem;gap:12rem}
+.deck #p-bridge .comms.urgent{background:#311a11}
+.deck #p-bridge .comms .line{font-size:34rem;min-height:0;line-height:1.15;font-weight:700}
+.deck #p-bridge .comms .line.long{font-size:23rem}
+.deck #p-bridge .comm-actions:has(>button:not([hidden])){min-height:62rem;gap:12rem}
+.deck #p-bridge .comm-actions button{font-size:21rem;padding:0 11rem;gap:9rem}
+.deck .comms-label{font-size:17rem;letter-spacing:2rem}
+.deck #comms-topic:before{content:"·";color:var(--glow)}
+.deck #p-bridge #wave{width:144rem;height:34rem}
+.deck #pilot-actions{gap:12rem;padding:24rem;align-items:center}
+.deck #pilot-queries{height:84rem;gap:12rem}
+.deck #pilot-actions #door{height:84rem;width:230rem;padding:0 7rem;gap:2rem}
+.deck #pilot-actions #door b{font-size:19rem}
+.deck #pilot-actions #door small{font-size:16rem}
+.deck #pilot-actions #door:has(b:only-child),.deck #pilot-actions:has(#trip-strip:not([hidden])) #door,.deck #pilot-actions:has(#reconnect-bridge:not([hidden])) #door{display:none}
+.deck #pilot-actions #pilot-seen{flex:1.45}
+.deck #pilot-actions #pilot-status:before,.deck #pilot-actions #reconnect-bridge:before{display:none}
+.deck #pilot-actions #reconnect-bridge{height:84rem}
+.deck #pilot-vehicle{flex:0 0 220rem;border-left:1px solid var(--line);display:grid;gap:6rem;align-content:center;justify-items:center;height:84rem}
+.deck #pilot-vehicle small{font-size:16rem;letter-spacing:2rem;color:var(--glow);font-weight:bold}
+.deck #pilot-vehicle strong{font-size:23rem;color:var(--text);font-variant-numeric:tabular-nums}
+.deck #pilot-actions:has(:is(#trip-strip,#reconnect-bridge,#bench-open,#door):not([hidden])) #pilot-vehicle{display:none}
+.deck #bridge-info #behavior-confirm{z-index:6;gap:20rem;font-size:22rem;padding:32rem;line-height:1.35;overflow:auto}
+.deck #bridge-info #behavior-confirm h2{font-size:27rem;letter-spacing:1rem}
+.deck #bridge-info #behavior-confirm button{min-height:76rem}
+.deck #pilot-actions #trip-strip{padding:0 6rem;min-width:0;height:100%;gap:25rem}
+.deck #trip-strip .maneuver,.deck #trip-strip .arrival{display:flex;flex-direction:column;gap:3rem;min-width:0;justify-content:center}
+.deck #trip-strip .maneuver{flex:1}
+.deck #trip-strip .arrival{padding-left:27rem;border-left:1px solid #bad0d9;flex:none;max-width:42%}
+.deck .maneuver #guide-main{font-size:32rem;color:var(--text);flex:auto;line-height:1.14}
+.deck #trip-strip #guide-side{font-size:25rem;color:var(--text)}
+.deck #guide-distance{font-size:54rem;color:var(--text);letter-spacing:-1rem}
+.deck #guide-eta{font-size:39rem;color:var(--text)}
+.deck #pilot-actions #trip-strip .glyph:first-child{width:88rem;height:88rem;color:var(--amber)}
+.deck #pilot-actions .guidance .glyph:first-child{fill:currentColor;stroke:none}
+.deck #instruments{clip-path:polygon(0 0,100% 0,100% calc(100% - 17rem),calc(100% - 17rem) 100%,17rem 100%,0 calc(100% - 17rem));padding:2rem;align-items:stretch}
+.deck #instruments:before{background:#051623}
+.deck #instruments .triple{width:100%;font-size:26rem;grid-template-columns:1.18fr 1fr 1fr;font-variant-numeric:tabular-nums}
+.deck #instruments .triple button{padding:5rem;letter-spacing:0;gap:9rem}
+.deck #instruments .triple strong{font-size:24rem;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.deck #instruments .triple strong.wide{font-size:17rem}
+.deck #instruments .triple small{font-size:15rem}
+.deck #instruments #read-heading{color:var(--amber)}
+.deck #instruments #read-aux{color:var(--glow);display:flex}
+.deck #flight-camera #map-toggle{position:absolute;bottom:22rem;left:22rem;display:flex;align-items:center;gap:8rem;padding:11rem 16rem;background:#020e1ddd;border:1px solid #589ec4;border-radius:9rem;font-weight:bold;font-size:18rem;z-index:2}
+.deck #flight-camera #map-toggle .glyph{color:var(--glow)}
+.deck #cam-direction,.deck #flight-camera #camera-fps{position:absolute;top:22rem;background:#01111ce8;border:1px solid #4685a5;border-radius:8rem;font-size:18rem;letter-spacing:1rem;padding:10rem 16rem;color:var(--text);font-weight:bold;z-index:2}
+.deck #cam-direction{left:24rem}.deck #cam-direction:before{content:"";display:inline-block;background:var(--ok);box-shadow:0 0 8rem var(--ok);border-radius:50%;width:10rem;height:10rem;margin-right:10rem}
+.deck #bridge-camera #live{top:auto;left:auto;right:85rem;bottom:23rem;font-size:14rem}
+.deck.offline #flight-camera #map-toggle{display:none}
+.deck #around-note{padding-left:200rem;padding-bottom:20rem}
+.deck #local-tools{background:#03101b;clip-path:var(--cut);inset:2rem}
+.deck #standby-view{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;gap:23rem;justify-content:center;align-items:center;background:radial-gradient(ellipse at 50% 44%,#082640,#01070c 58%);pointer-events:none}
+.deck #standby-view i{width:320rem;height:176rem;background:url(portrait.webp) center / 500% 500%}
+.deck #standby-view p{color:var(--dim)}
+.deck #standby-view b{color:var(--glow)}
+
+/* Shared instruments and tablet header */
+.deck #talk>*,.deck #sound>*{pointer-events:none}
+.deck #talk .glyph,.deck #sound .glyph{width:25rem;height:25rem;margin-right:5rem}
+.deck #talk,.deck #sound{font-size:13rem;background:none;padding:0 5rem}
+.deck #sound:not(.off) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.deck header .right{gap:15rem}
+.deck header #connection{letter-spacing:0;font-size:14rem;max-width:198rem}
+.deck #mode{font-size:15rem;letter-spacing:1rem}
+.deck #p-bridge .comm-actions #pilot-call,.deck #p-bridge .comm-actions #pilot-yes{background:linear-gradient(#ffca55,#ff9f0c);color:#120d06;border-color:#ffe07c}
+.deck #pilot-actions #pilot-queries button,.deck .page .arow button,.deck .page button.btn,.deck .page .behavior-modes button,.deck #p-bridge .comm-actions button{clip-path:var(--key);border-radius:11rem}
+.deck :is(.apad,.panel) .akicker,.deck .tab,.deck .behavior-title h2{font-size:17rem;letter-spacing:2rem;color:var(--glow);font-weight:bold}
+.deck .page .button,.deck .msg-row .msg{color:var(--text)}
+.deck .scope-grid{fill:none;stroke:#497a98;stroke-width:1}
+.deck .scope-grid path{stroke:#80ddff;stroke-width:1.35}
+.deck .ring-view .ring{stroke:#78b4dc;stroke-width:1.3;stroke-dasharray:5 5}
+.deck .ring-view .compass{fill:#ffecd6;letter-spacing:1px;font-weight:bold}
+.deck .ring-view .car-body{stroke:#86cbef}
+.deck .ring-view .car-roof,.deck .ring-view .car-glass{fill:#061523;stroke:#64a3c3}
+.deck #p-head{grid-template-columns:55fr 45fr}
+.deck #head-pad:before,.deck .trip-card:before{background:radial-gradient(ellipse at 51% 55%,#0c2c45,transparent 67%),var(--base)}
+.deck .head-read{position:static;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6rem 14rem;pointer-events:auto}
+.deck .head-read small{display:none}
+/* Head: the live picture on top, the compass and one-tap views beneath. */
+.deck #head-left{min-width:0;min-height:0}
+.deck #head-camera{flex:1;position:relative;display:grid;place-items:center;container-type:size;min-height:0;overflow:hidden;background:#01070d;clip-path:var(--cut);box-shadow:inset 0 0 0 2rem #4d86a8}
+.deck #head-pad{display:grid;grid-template-columns:250rem minmax(0,1fr);gap:18rem;align-items:center;height:268rem;flex:none;padding:16rem 22rem}
+.deck #head-pad .dial{width:250rem;height:232rem;flex:none}
+.deck #head-pad>.col{gap:12rem;min-width:0}
+.deck .quick{margin:0;gap:10rem}
+.deck .page .quick button,.deck .page #head-home{min-height:62rem;padding:0 6rem;font-size:19rem;letter-spacing:1rem}
+.deck .home-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10rem;align-items:center}
+.deck #dial-hint{text-align:left;line-height:1.2}
+/* Bridge: look buttons on the four edges of the picture. */
+.deck #bridge-looks button{position:absolute;z-index:3;min-width:112rem;min-height:58rem;padding:8rem 16rem;background:#020e1ddd;border:1px solid #589ec4;border-radius:9rem;font-weight:bold;font-size:18rem;letter-spacing:1.5rem;color:var(--text)}
+.deck #bridge-looks button:active{filter:brightness(1.6)}
+.deck #bridge-looks [data-look=front]{top:22rem;left:50%;transform:translateX(-50%)}
+.deck #bridge-looks [data-look=rear]{bottom:22rem;left:50%;transform:translateX(-50%)}
+.deck #bridge-looks [data-look=left]{left:22rem;top:50%;transform:translateY(-50%)}
+.deck #bridge-looks [data-look=right]{right:22rem;top:50%;transform:translateY(-50%)}
+.deck.offline #bridge-looks,.deck.bench-running #bridge-looks{display:none}
+.deck #flight-camera:has(#around:not([hidden])) #around .compass text{display:none}
+.deck #flight-camera:has(#around:not([hidden])) #bridge-looks [data-look=rear]{bottom:60rem}
+.deck #h-est{color:var(--amber);font-size:24rem;letter-spacing:0;white-space:nowrap}
+.deck #h-target{font-size:18rem}
+.deck #behavior-tab{z-index:3;top:18rem;right:20rem;font-size:16rem;min-height:52rem;padding:8rem 15rem;background:#020e1ddd}
+.deck #dial-hint{font-size:17rem}
+.deck #behavior-panel{font-size:21rem;gap:9rem;padding:27rem}
+.deck .behavior-modes{border:0;gap:11rem;background:none}
+.deck .page .behavior-modes button{padding:0 7rem;min-height:62rem}
+.deck .page .behavior-modes button[aria-pressed=true]{color:#ffc355;background:linear-gradient(#21170c,#492f09);border-color:var(--amber);opacity:1}
+.deck .speaker-panel .droid-slot{width:180rem;height:108rem}
+.deck #behavior-state{font-size:32rem}
+.deck #behavior-reason:empty,.deck #behavior-event:empty{display:none}
+.deck #behavior-confirm{background:radial-gradient(ellipse at 10% 13%,#3d2312,transparent 66%),#0b131c;inset:2rem;clip-path:var(--cut);gap:23rem}
+.deck #behavior-confirm h2{color:var(--amber)}
+.deck #behavior-actions button,.deck #behavior-arm,.deck #behavior-confirm button,.deck .quick button{min-height:60rem}
+.deck #motor-panel{background:none;border-color:#385d78}
+.deck .motor-data>div{background:#0b2336;border-color:var(--line)}
+.deck .motor-data b{color:#ffc052}
+.deck #p-vision{grid-template-columns:minmax(0,2.05fr) minmax(0,1fr)}
+.deck #p-vision.expanded{grid-template-columns:1fr}
+.deck #p-vision.expanded>.col.gap{display:none}
+.deck #p-vision>.panel{padding:2rem;position:relative;gap:0}
+.deck #p-vision>.panel .bar{background:#03111d;min-height:69rem;padding:9rem 17rem}
+.deck #p-vision #vision-expand{min-height:47rem;padding:6rem 15rem}
+.deck #p-vision #frame{background:#01070d;border:none;border-radius:0;clip-path:var(--cut)}
+.deck #p-vision .view{color:var(--amber)}
+.deck #p-vision .msg-row{padding:17rem}
+.deck #p-vision .stream-info{border-color:var(--line);font-size:18rem}
+.deck #frame .box{border-color:var(--amber)}
+/* Underlined section navigation with independent panels */
+.deck .health-switch,.deck .atlas-page>.atabs{display:flex;grid-column:1/-1;align-items:stretch;gap:14rem;border-bottom:1px solid #366380;min-height:57rem}
+.deck #p-health .health-switch button,.deck .atlas-page>.atabs button,.deck #atlas-desk .atabs button{border-radius:0;background:none;color:#b9d2e4;min-height:55rem;border:0;border-bottom:3rem solid transparent;font-size:23rem;padding:0 22rem;font-weight:600}
+.deck #p-health .health-switch button.chosen,.deck .atlas-page>.atabs button.chosen{color:#ffbe38;border-bottom-color:#ffbd33;background:linear-gradient(transparent,#cf872414)}
+.deck .atabs b{margin-left:auto;align-self:center;border:1px solid #426281;padding:9rem 14rem;border-radius:8rem;color:var(--amber);font-size:17rem}
+.deck #p-health{position:absolute;grid-template-columns:53fr 47fr;grid-template-rows:58rem minmax(0,1fr) 150rem}
+.deck #p-health .bar{position:absolute;right:25rem;top:22rem}
+.deck #p-health .tile{border:0;border-top:1px solid #235072;border-radius:0;padding:14rem 0}
+.deck .tile small{color:#bad9ed;font-size:16rem;font-weight:bold}
+.deck .tile strong{font-size:39rem}
+.deck #pi-spark,.deck #spark{display:block;width:100%;height:54rem;grid-column:2;grid-row:2;background:repeating-linear-gradient(0deg,#3e638e47 0 1px,transparent 1px 15rem)}
+.deck #pi-line{fill:none;stroke:var(--glow);stroke-width:2;vector-effect:non-scaling-stroke}
+.deck #spark-line{stroke:var(--amber)}
+.deck #p-health .events-row{padding:16rem 22rem}
+.deck .events-row h3{font-size:17rem;letter-spacing:1rem}
+.deck #p-health #system-sheet{inset:75rem 0 0;z-index:2;background:#041320}
+.deck #p-health[data-detail=system]>.panel,.deck #p-health:is([data-detail=log],[data-detail=faults])>.panel.col{display:none}
+.deck #p-health:is([data-detail=log],[data-detail=faults]) .events-row{grid-row:2/4;grid-template-columns:1fr 235rem;padding:36rem}
+.deck #p-health[data-detail=log] .events-row>div:first-child,.deck #p-health[data-detail=faults] .events-row>div:nth-child(2){display:none}
+.deck #p-health:not([data-detail=main]) .events-row h3{font-size:29rem;margin-bottom:25rem}
+.deck #p-health:not([data-detail=main]) .events-row ul{font-size:21rem;overflow:auto;max-height:428rem}
+.deck #p-health .events-row>div{min-width:0;overflow:auto}
+.deck #p-health .latches span{color:#afc6d9;font-size:15rem}
+.deck #p-health .latches span.on{color:#210700}
+.deck #p-link{grid-template-rows:222rem 1fr;grid-template-columns:1fr 1fr}
+.deck #p-link .topo{padding:18rem 44rem;grid-template-columns:190rem 1fr 200rem 1fr 205rem;letter-spacing:1rem}
+.deck .topo .node{color:var(--text);font-size:17rem;gap:11rem}
+.deck .topo .wire{color:var(--glow);font-size:21rem}
+.deck #p-link #l-summary{color:var(--dim);font-size:18rem}
+.deck #p-link .tones button{font-size:17rem;padding:8rem}
+.deck #p-link .tones{gap:12rem}
+.deck #p-link #reconnect{margin-top:auto}
+.deck #p-link .btn{min-height:56rem}
+.deck #p-link .pair input{background:#0c2334;color:var(--text);border-color:#4b7d9b}
+/* Trip planner and Play */
+.deck .atlas-page{gap:18rem}
+.deck .apair{gap:20rem}
+.deck .apad{padding:27rem;gap:17rem;font-size:23rem;overflow:auto}
+.deck .apad h1{font-size:39rem;color:var(--text);letter-spacing:-1rem}
+.deck .apad p{font-size:22rem;color:#c1d7e6;line-height:1.32}
+.deck .apad p:empty{display:none}
+.deck .atlas-page .apad button,.deck #close-check{min-height:59rem}
+.deck .atlas-page :is(select,input){background:#0c2131;color:#ffedd3;border:1px solid #527d9b;border-radius:9rem;padding:10rem;font-size:22rem}
+.deck .atlas-page .apad select{min-width:0}
+.deck .apad .alist>:is(dt,dd){border-color:#25516d;padding:15rem 0}
+.deck .apad .alist dt{color:#acc9dc}
+.deck .trip-card{gap:12rem;padding:24rem}
+.deck .trip-vehicle{flex:1;min-height:88rem;background:url(/vehicle.webp) 50% 50%/contain no-repeat,radial-gradient(ellipse 41% 39% at 50% 67%,transparent 0 64%,#124468 65% 66%,transparent 67% 80%,#205378 81% 82%,transparent 83%)}
+.deck .ametrics{font-size:17rem}
+.deck .ametrics strong{font-size:49rem}
+.deck #return-charge,.deck #eff-now,.deck .ametrics div+div strong{color:var(--amber)}
+.deck #trip-fill{background:repeating-linear-gradient(90deg,#ffbd33 0 13rem,#061221 13rem 16rem)}
+.deck #drive-desk:has(>#desk-route:not([hidden]))>.atabs{display:none}
+.deck #route-map{padding:0}
+.deck #route-map canvas{clip-path:var(--cut)}
+.deck #route-panel{gap:12rem;padding:20rem}
+.deck #route-panel .map-flag{color:var(--glow);font-size:17rem}
+.deck #route-panel h1{font-size:32rem}
+.deck #route-panel p{font-size:18rem;line-height:1.24}
+.deck #route-panel :is(button,select){font-size:19rem;min-height:53rem;padding:7rem 10rem}
+.deck #route-panel #show-charge{border-color:#9d8cda;color:#d4c9ff}
+.deck #route-panel .arow{gap:10rem}
+.deck #route-panel #plug-type{max-width:65%}
+.deck #eff-chart{background:repeating-linear-gradient(0deg,transparent 0 24%,#41769a66 24% 24.4%,transparent 24.4% 25%)}
+.deck #eff-chart div{background:linear-gradient(#8fdfff,#3180c4)}
+.deck #eff-chart div:last-child{background:linear-gradient(#ffcd59,#e47d08)}
+.deck #p-game .mapbox{padding:2rem}
+.deck #coverage-chart{background:#041522;clip-path:var(--cut)}
+.deck .maptag{border:1px solid var(--line);border-radius:7rem;background:#031324d9;padding:10rem 15rem;color:var(--text)}
+.deck #radar-beam{background:conic-gradient(transparent 75%,#36c1ed35 99.6%,#9bf5ff 100%)}
+.deck #patches span,.deck #spot-grid>div{background:#0b2335;border:1px solid #275574;color:var(--text);font-size:20rem}
+.deck #spot-grid i{background:#030d17}
+.deck #dusk-art i{background:url(portrait.webp) center /500% 500%}
+.deck.dusk #bridge-info #aft{border-bottom-color:#ffae82}
+.deck.dusk #bridge-info:before{background:linear-gradient(155deg,#11152d 0 48%,#502f40 53%,#11152a 79%)}
+.deck .fleet{background:radial-gradient(ellipse at 45% 65%,#124774,#030b15 76%)}
+.deck #atlas-games .arcade-art{position:relative;overflow:hidden;flex:1;min-height:100rem;border-radius:10rem;background:radial-gradient(ellipse 68% 60% at 82% 122%,#011124,#113659 84%,#8ddfff 88%,#2170a1 90%,transparent 100%),radial-gradient(#bce6ff 1px,transparent 1px) 16rem 19rem/117rem 95rem,radial-gradient(#7da3cf 1px,transparent 1px) 45rem 2rem/74rem 71rem,linear-gradient(152deg,#0c2a45,#020911 68%)}
+.deck .arcade-art svg{position:absolute;inset:0;width:100%;height:100%}
+.deck #atlas-quiet{letter-spacing:.02em;font-size:32rem}
+.deck .game-view{padding:2rem}
+.deck .game-view canvas{clip-path:var(--cut)}
+.deck #atlas-clear.confirm{background:#561c0c;color:#ffbf97;border:1px solid var(--red)}
+.deck #p-game #fleet-launch{border:1px solid #5b91ab;padding:0 20rem;border-radius:10rem}
+.deck #v-hardware #car-data>*{padding:9rem 3rem}
+.deck #atlas-games #quiz-go{color:#ffc550}
+/* On a short display ensure the warning rail cannot squeeze the response. */
+body.deck #p-bridge .comms{padding-block:14rem;gap:8rem}
+body.deck #p-bridge .comms .line{font-size:32rem}
+body.deck #p-bridge .comms .line.long{font-size:22rem}
+.deck #p-bridge #comms-topic{letter-spacing:1.2rem}
+body.deck #p-bridge .comm-actions button{min-height:58rem}
+.deck #p-bridge:has(#around:not([hidden])) #around-note{display:block;text-align:right;font-size:17rem}
+.deck #p-health #system-sheet .alist>*{padding:11rem 0}
+.deck #hh-note,.deck #t-boot{font-size:18rem}
+.deck #hh-note{grid-column:1/-1}
+.deck #p-link .topo .wire{border-top-width:2rem;border-top-style:solid}
+.deck #p-link .wire:before,.deck #p-link .wire:after{position:absolute;top:-6rem;width:9rem;height:9rem;display:block;content:"";background:#04141d;border:2rem solid var(--glow);box-shadow:0 0 10rem #4ad9ff88;border-radius:50%}
+.deck #p-link .wire:before{left:0}.deck #p-link .wire:after{right:0}
+.deck #p-link .wire span{font-style:normal;margin-top:6rem;font-size:18rem}
+.deck #p-link .wire b{position:absolute;bottom:17rem;inset-inline:0;font-size:22rem;color:#ffedd4}
+.deck #p-link .ico svg{width:100%;height:100%;display:block}
+.deck #p-link .ico.host:after{display:none}
+.deck #p-link #reconnect,.deck #p-link #pair-form button{background:linear-gradient(#ffc555,#ffa716);color:#201201}
+.deck .page .atlas-page>.atabs{justify-content:flex-start}
+.deck .page .atlas-page>.atabs button:not(#fleet-launch){background:none;border:0;border-bottom:3rem solid transparent;border-radius:0;color:var(--dim);font-size:22rem;min-height:54rem;clip-path:none;padding:0 22rem}
+.deck .page .atlas-page>.atabs button.chosen:not(#fleet-launch){background:linear-gradient(transparent,#ba740d22);color:#ffb626;border-bottom-color:var(--amber)}
+.deck #p-head .lamp b,.deck #p-head .act b{font-size:18rem}
+.deck #p-head .lamp small,.deck #p-head .act small{font-size:15rem}
+.deck .health-switch button:focus-visible,.deck .atabs button:focus-visible{outline:2px solid var(--glow)}
+.deck #p-vision .obs{min-height:48rem}
+.deck #p-vision #avc-tools:not([hidden]){background:#051727;border-color:var(--line)}
+.deck #p-vision #avc-tools button{min-height:44rem;font-size:17rem}
+.deck #p-vision .col.gap:has(#avc-tools:not([hidden])) .msg-row{display:none}
+body.deck.nav-open .rim{display:none}
+.deck #bridge-info #aft[data-eye=offline]{--core:#b3c5db}
+.deck #p-bridge #pilot-actions:has(#trip-strip:not([hidden])) #reconnect-bridge{width:193rem;flex:none;font-size:18rem}
+.deck #p-bridge #pilot-actions:has(#reconnect-bridge:not([hidden])) #trip-strip{gap:12rem}
+.deck #p-bridge #pilot-actions:has(#reconnect-bridge:not([hidden])) #trip-strip .arrival{padding-left:12rem}
+.deck #p-bridge #pilot-actions:has(#reconnect-bridge:not([hidden])) #guide-side{font-size:21rem}
+/* Contain the frequently changing surfaces on the software-rendered tablet. */
+.deck #picture,.deck #aft,.deck #instruments{contain:paint}
+.deck #talk.listening{color:var(--glow)}
+.deck #talk{min-width:92rem;white-space:nowrap}
+/* The activity places a SurfaceView behind the WebView, only on Bridge.
+   Keep controls, labels, warnings, and their hit targets on the web layer. */
+html.native-video,html.native-video body.deck,
+.native-video .deck #flight-camera,.native-video .deck #flight-camera:before,
+.native-video .deck #flight-camera #bridge-camera{background:transparent}
+/* A full-page grid with a polygon cutout can cover the live SurfaceView
+   on the software WebView. Leave the entire backdrop to Android here. */
+.native-video body.deck:before{content:none}
+.native-video .deck #flight-camera{box-shadow:inset 0 0 0 2rem #80cce7}
+.native-video #snapshot{visibility:hidden}
+#boxes.out-of-sync{visibility:hidden}
+.deck #surface-option{min-height:40rem;font-size:17rem;padding:5rem 10rem}
+
+/* The same hardware video surface moves with the active page. */
+.native-video .deck #p-vision>.panel:first-child,
+.native-video .deck #p-vision>.panel:first-child:before,
+.native-video .deck #p-vision #frame,
+.native-video .deck header #mini,
+.native-video .deck #head-camera,
+.native-game .deck #p-game .game-view,
+.native-game .deck #p-game .game-view:before{background:transparent}
+.native-video .deck #p-vision>.panel:first-child{box-shadow:inset 0 0 0 2rem #80cce7}
+.native-game .deck header #mini{visibility:hidden}
+
+/* Vision choices stay above the scrollable results. */
+.scene-tabs,.scene-score{display:flex;align-items:center;gap:7rem;justify-content:space-between}
+.scene-tabs button,#scene-clear{flex:1;min-height:46rem;padding:5rem 10rem;color:#bfe9ff;border:1rem solid #457590;background:#102738;font-size:19rem;border-radius:8rem}
+.scene-tabs button:last-child{flex:1.8}
+.scene-tabs button[aria-pressed=true]{color:#041723;background:#7cdfff;font-weight:700}
+#p-vision #v-list,#scene-catalogue{overflow:auto;min-height:45rem;flex:1}
+#scene-catalogue:not([hidden]){display:flex;flex-direction:column;gap:10rem}
+.scene-score{font-size:22rem;color:#82e5ff}
+#scene-clear{flex:none;font-size:17rem}
+#scene-names{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7rem;margin:0;padding:0;overflow:auto;font-size:18rem;color:#91a6b7}
+#scene-names li{background:#102738;padding:8rem}
+#scene-names .found{color:#75f4c6;border-left:4rem solid}
+#scene-names .found:before{content:"✓ "}
+
+/* Give the collection the full side rail. Video remains visible. */
+#p-vision.catalogue-open :is(.msg-row,.view,.stream-info,.grid2,.foot,#v-list){display:none}
+#p-vision.catalogue-open .col.gap>.panel.col{flex:1;min-height:0}
+#p-vision.catalogue-open #scene-names{font-size:20rem}
+#p-vision.catalogue-open #scene-names li{min-height:44rem;line-height:1.35;overflow-wrap:anywhere}
+#p-vision.catalogue-open #scene-clear{min-height:44rem}
+
+@media(prefers-reduced-motion:no-preference){
+ .deck #aft .big{transition:translate .35s ease-out}
+ .deck #aft[data-reaction=left] .big{translate:-4% 0}
+ .deck #aft[data-reaction=right] .big{translate:4% 0}
+ .deck #aft[data-reaction=focus] .big{translate:0 -3%}
+}
+
+/* Startup is measured from tablet contact. Each illuminated segment has actual evidence. */
+.deck #power-strip{width:90%;display:grid;gap:13rem;text-align:left;font-size:21rem;font-variant-numeric:tabular-nums}
+.deck .power-label{display:flex;align-items:center;justify-content:space-between;gap:12rem;color:#eefaff}
+.deck #power-time{font-size:18rem;color:#9acadd;white-space:nowrap}
+.deck #power-meter{display:grid;grid-template-columns:repeat(5,1fr);gap:6rem}
+.deck #power-meter span{text-align:center;font-size:18rem;color:#9bb8cc;padding:8rem 0 2rem;border-top:8rem solid #284761}
+.deck #power-meter .ok{border-color:#62e6da;color:#8df9eb}
+.deck #power-strip.fault .power-label,.deck #power-strip.fault #power-time{color:#ff9477}
+.deck #power-strip #power-note{font-size:18rem;color:#accaDC;text-align:left;line-height:1.25}
+.deck #power-online{position:absolute;inset:auto 4% 10% 4%;display:grid;justify-items:center;z-index:4;background:#041622f2;
+  border:1px solid #4687a0;border-radius:12rem;padding:20rem 0;pointer-events:none}
+.deck #local-tools #power-scan{min-height:50rem;font-size:18rem}
+.deck #local-tools svg{width:88rem}
+.deck #pilot-actions #bench-open{font-size:19rem;color:#88d9fa;min-width:135rem}
+.deck #bench-line{grid-column:2;grid-row:1;align-self:end;z-index:3;display:flex;flex-direction:column;justify-content:center;
+  background:#051624;gap:11rem;border:1px solid #427390;border-radius:10rem;padding:15rem 19rem;font-size:21rem;line-height:1.23;min-height:47%;
+  font-variant-numeric:tabular-nums}
+.deck #bench-line strong{color:#ffc06b;font-size:18rem;letter-spacing:1rem}
+.deck #bench-clock{font-size:18rem;color:#b4dbec;display:block}
+.deck #bench-meter{accent-color:#71decf;width:100%;height:12rem}
+.deck #bench-result{color:#99cbe3;font-size:19rem;white-space:pre-line}
+.deck #bench-buttons{display:flex;gap:9rem}
+.deck #bench-buttons button{flex:1;font-size:18rem;min-height:60rem}
+.deck.bench-running #bench-end{background:#932e25;color:white}
+.deck.bench-open #bridge-info{grid-row:1;grid-column:2}
+.deck.bench-open #bridge-info:has(#behavior-confirm:not([hidden])){z-index:6}
+.deck.bench-open #pilot-actions #pilot-queries{visibility:hidden}
+.deck.bench-running #flight-camera #map-toggle{display:none}
+.deck.bench-running #bridge-camera{pointer-events:none}
+/* Person alert while a turn signal is on. Same place on every page, on the side to look at. */
+.deck #person-alert{position:fixed;top:20%;left:50%;transform:translateX(-50%);z-index:40;pointer-events:none;background:#ffb020;color:#150c02;font-size:44rem;font-weight:800;line-height:1.1;padding:22rem 34rem;border-radius:12rem}
+.deck #person-alert[hidden]{display:none}
+.deck #person-alert[data-side=left]{left:0;transform:none;border-radius:0 12rem 12rem 0;border-left:26rem solid #fff}
+.deck #person-alert[data-side=right]{left:auto;right:0;transform:none;border-radius:12rem 0 0 12rem;border-right:26rem solid #fff}
+
+/* Screen pictures and video. Nothing of the controls shows in a capture. */
+.deck header .capture{border:0;background:none;padding:0 7rem;min-height:48rem;color:var(--text);display:flex;align-items:center}
+.deck header .capture[hidden]{display:none}
+.deck header .capture .glyph{width:31rem;height:31rem}
+.deck header .right:has(.capture:not([hidden])){gap:9rem}
+.deck header .capture>*{pointer-events:none}
+.deck #record .dot{fill:#ff5a4d;stroke:none}
+.deck.capturing header .capture{visibility:hidden}
+#capture-note{position:fixed;z-index:60;top:74rem;left:50%;transform:translateX(-50%);padding:12rem 24rem;border-radius:10rem;background:#020e1df2;border:1px solid #589ec4;color:var(--text);font-size:21rem;font-weight:bold;letter-spacing:.5rem;white-space:nowrap;pointer-events:none}
+#capture-note[hidden]{display:none}
+
+/* Circuit check: colour, a word and the line style each carry the state. */
+.deck #p-health #circuit-sheet{position:absolute;inset:75rem 0 0;z-index:2;background:#041320;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.deck #p-health[data-detail=circuit]>.panel{display:none}
+.deck #circuit-sheet .apad{padding:20rem 24rem;gap:11rem}
+.deck #circuit-map{width:100%;height:100%;min-height:0}
+.deck #circuit-map text{fill:#fff0d9;text-anchor:middle;font-size:21px}
+.deck #circuit-map .zone{fill:#0a2434;stroke:#2f6483;stroke-dasharray:7 7}
+.deck #circuit-map .zone-name{text-anchor:end;font-size:18px;letter-spacing:2px;fill:#8adeff}
+.deck #circuit-map .part-name{font-weight:bold;font-size:23px}
+.deck #circuit-map :is(.pins,.key-name){font-size:19px;fill:#acc8da}
+.deck #circuit-map .key-name{text-anchor:start}
+.deck #circuit-map .part rect{fill:#0b1c28;stroke:var(--tone);stroke-width:3}
+.deck #circuit-map .part .part-state{fill:var(--tone)}
+.deck #circuit-map .part.fail rect{fill:#4a1712;stroke-width:5}
+.deck #circuit-map .wire-line{fill:none;stroke:var(--tone);stroke-width:5}
+.deck #circuit-map :is(.wire-line.idle,.wire-line.fail){stroke-dasharray:9 8}
+.deck #circuit-map .key{fill:var(--tone)}
+.deck #circuit-map .ok{--tone:#74f1db}.deck #circuit-map .warn{--tone:#ffb125}.deck #circuit-map .fail{--tone:#ff876e}.deck #circuit-map .idle{--tone:#8ba6b7}
+.deck #circuit-sheet h1{font-size:31rem}.deck #circuit-sheet p{font-size:20rem}
+.deck #circuit-where{color:var(--amber);font-size:22rem}
+.deck #circuit-since{color:#ffcf9c}
+.deck #circuit-heading{margin-top:6rem}
+.deck #circuit-checks{padding-left:27rem;display:grid;gap:8rem;font-size:20rem;line-height:1.28}
+
+/* The Sentry log has room on the log page only. */
+.deck #p-health:not([data-detail=log]) #sentry-history{display:none}
+.deck #sentry-history{margin-top:22rem}
+/* Sentry watch. One turning layer over a still line drawing, to keep the tablet cool. */
+/* Words come before the drawing in the page: this tablet squashes text painted above a turning layer. */
+.deck #guard-view{position:fixed;inset:0;z-index:44;overflow:hidden;background:#050305;color:var(--text)}
+.deck.guarding>:not(#guard-view){visibility:hidden}
+.deck.guarding :is(*,:before,:after){animation-play-state:paused!important}
+.deck #guard-stage{position:absolute;left:50%;top:34rem;width:780rem;height:780rem;margin-left:-390rem}
+.deck #guard-stage svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.deck #guard-stage .rings{stroke:#a3322b;stroke-width:1.6}
+.deck #guard-stage .car{stroke:#ffd9cf;stroke-width:2.6}
+.deck #guard-stage .lamp{stroke:#ff7a68}
+.deck #guard-stage .top{stroke:#7fc4ff;stroke-width:3}
+.deck #guard-sweep{position:absolute;inset:4rem;border-radius:50%;will-change:transform;background:conic-gradient(from -80deg,transparent,#ff2a1c20 25deg,#ff3a28a8 80deg,transparent 80.4deg)}
+.deck #guard-sweep i{position:absolute;left:50%;top:0;width:3rem;height:50%;margin-left:-2rem;background:linear-gradient(#ff5a46,#ff8a78)}
+.deck #guard-sweep b{position:absolute;left:50%;top:50%;width:34rem;height:34rem;margin:-55rem 0 0 -17rem;border-radius:50%;background:radial-gradient(#fff 0 12%,#ff4a38 34%,#ff2a1c80 56%,transparent 70%)}
+.deck #guard-text{position:absolute;left:0;right:0;bottom:30rem;text-align:center}
+.deck #guard-text h1{font-size:50rem;line-height:1.1;margin:0}
+.deck #guard-text p{font-size:24rem;line-height:1.3;color:#ffd9cb;margin:0}.deck #guard-text p:empty{display:none}
+.deck #guard-text #guard-note{color:var(--amber);font-size:22rem}
+.deck #guard-view :is(#guard-time,#guard-hint){position:absolute;top:34rem;font-size:20rem;color:#e6a596;font-weight:600}
+.deck #guard-time{left:44rem}.deck #guard-hint{right:44rem}
+.deck #guard-log{position:absolute;left:44rem;top:76rem;width:290rem;margin:0;padding:0;list-style:none;font-size:18rem;line-height:1.55;color:#b98478}
+.deck #guard-view.alert{background:#3a0a09}
+.deck #guard-view.alert .rings{stroke:#ff5a46}
+.deck #guard-view.dim #guard-sweep{opacity:.45}

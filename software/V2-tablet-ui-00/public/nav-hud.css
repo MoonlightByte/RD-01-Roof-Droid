@@ -1,0 +1,218 @@
+/* RD01 flight instruments. The map and screen-fixed instruments use the same 1024-unit height. */
+#flight-nav{position:fixed;z-index:25;inset:0;isolation:isolate;overflow:hidden;background:#03131e;color:#fff1d9;container-type:size;font-family:Arial,Helvetica,sans-serif}
+#flight-nav *{box-sizing:border-box}
+#flight-nav [hidden]{display:none!important}
+#flight-nav button,#flight-nav select{font:inherit;cursor:pointer;color:inherit}
+:where(#flight-nav) button{border:0;background:none;padding:0}
+#flight-nav button:focus-visible,#flight-nav select:focus-visible{outline:3px solid #ffc85f;outline-offset:-5px}
+#flight-nav button:active{filter:brightness(1.4)}
+#flight-nav button:disabled{opacity:.42;cursor:default}
+#nx-world{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#nx-world:active{cursor:grabbing}
+.nx-layer{position:absolute;inset:0;pointer-events:none;--v:min(.09765625cqh,.0651cqw);font-size:var(--v);color:#fff1dc;--edge:#8be1ff;--trim:polygon(0 18%,6% 0,94% 0,100% 18%,100% 82%,94% 100%,6% 100%,0 82%);--key:polygon(0 14%,14% 0,86% 0,100% 14%,100% 86%,86% 100%,14% 100%,0 86%)}
+.nx-layer button,.nx-layer select,.nx-layer a{pointer-events:auto}
+.nx-frame{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#75defe;stroke-width:2.3;filter:drop-shadow(0 0 5em #069be092)}
+.nx-layer .nx-housing{filter:drop-shadow(0 0 9em #06a8eb4d)}
+.nx-layer .nx-plate,#flight-nav .nx-key{isolation:isolate;position:relative;clip-path:var(--trim);background:var(--edge)}
+.nx-layer .nx-plate:before,#flight-nav .nx-key:before{position:absolute;content:"";inset:2.6em;background:linear-gradient(115deg,#050e16,#010609 60%,#05121c);clip-path:inherit;z-index:-1;box-shadow:inset 0 0 30em #0b557342}
+#flight-nav .nx-key{height:80em;width:81em;display:grid;place-items:center;clip-path:var(--key);--edge:#aceaff}
+#flight-nav .nx-key svg{height:50em;width:50em}
+.nx-cue,.nx-arrival{position:absolute;left:26em}
+.nx-cue{top:39em}
+.nx-cue .nx-plate{width:514em;height:171em;display:flex;align-items:center;gap:18em;padding:22em 24em 22em 30em}
+.nx-arrow{width:134em;height:135em;flex:none;fill:#ffa500;filter:drop-shadow(0 0 9em #ff850042)}
+.nx-cue strong,.nx-cue span,.nx-arrival span,.nx-arrival strong{display:block;font-weight:700;text-align:left;white-space:nowrap;text-shadow:0 0 .32em #efb77933}
+.nx-cue strong{font-size:76em;line-height:1.06;letter-spacing:-.025em}
+.nx-cue span{font-size:37em;line-height:1.17;max-width:8.6em;overflow:hidden;text-overflow:ellipsis}
+.nx-cue span.long{font-size:28em;max-width:11.5em}
+.nx-cue span.longer{font-size:23em;max-width:14em}
+.nx-limit{position:absolute;left:35em;top:238em;width:114em;height:141em;background:#fff2d9;color:#131518;text-align:center;border:3em solid #ffeecf;border-radius:12em;box-shadow:inset 0 0 0 3em #0c1115,0 0 9em #000;padding-top:10em;font-weight:800}
+.nx-limit span{font-size:26em;line-height:1.03}
+.nx-limit strong{display:block;font-size:59em;line-height:1.05;letter-spacing:-.045em}
+.nx-compass{position:absolute;right:24em;top:25em;width:190em;height:190em;filter:drop-shadow(0 0 9em #000)}
+.nx-compass svg{width:100%;height:100%}
+.nx-tools{position:absolute;right:27em;top:253em;display:grid;gap:15em}
+.nx-tools .nx-key{filter:drop-shadow(0 0 6em #000)}
+.nx-tools b{font-size:63em;line-height:.95}
+.nx-arrival{bottom:109em;left:20em}
+.nx-arrival .nx-plate{display:flex;align-items:center;gap:16em;width:510em;height:152em;padding:16em 18em}
+.nx-dome,.nx-ship i,.nx-sample{background-image:url(nav-instruments.png);background-repeat:no-repeat;background-size:1536em 1024em}
+.nx-dome{width:195em;height:108em;background-position:-38em -786em;clip-path:polygon(0 75%,7% 60%,18% 47%,25% 25%,32% 12%,44% 2%,54% 2%,68% 12%,75% 24%,84% 45%,93% 58%,100% 80%,87% 94%,62% 100%,36% 100%,10% 94%);flex:none}
+.nx-est{border-left:2em solid #ffeed4;padding-left:21em;min-width:0}
+.nx-est strong{font-size:45em;line-height:1.15;letter-spacing:-.02em}
+.nx-est span{font-size:32em;line-height:1.22;margin-top:.12em}
+.nx-est span.long{font-size:26em}
+.nx-ship{position:absolute;left:50%;top:61.035%;width:208em;height:206em;transform:translate(-50%,-50%);filter:drop-shadow(0 0 7em #000)}
+.nx-ship svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible}
+.nx-ship i{position:absolute;top:0;left:0;inset:0;background-position:-664em -522em;clip-path:polygon(49% 26%,52% 26%,56% 38%,73% 58%,75% 76%,64% 73%,58% 94%,43% 94%,36% 73%,25% 76%,27% 58%,44% 38%)}
+.nx-ship:before{content:'';position:absolute;inset:10em;border-radius:50%;background:radial-gradient(#00102078,transparent)}
+.nx-video{position:absolute;right:19em;bottom:100em;width:399em;height:201em;clip-path:var(--trim);background:#93defa}
+.nx-video>div{position:absolute;inset:3em;clip-path:inherit;background-color:#010b12;display:grid;place-items:center}
+.nx-video span{font-size:20em;color:#91b9c3}
+.nx-sample{background-position:-1121em -726em}
+.nx-sample b{position:absolute;left:12px;top:0;font-size:18em;letter-spacing:.1em;padding:.35em .7em;color:#a5ffe8;background:#05111e;border-radius:.3em}
+.nx-strip{position:absolute;left:50%;bottom:16em;transform:translateX(-50%);display:flex;align-items:center;height:66em;gap:2em;padding:6em 9em;border:2em solid #92d7ed;border-radius:23em;background:#030c13}
+.nx-strip span{font-size:28em;font-weight:700}
+#flight-nav .nx-strip button{height:53em;width:75em;border:2em solid #456171;color:#acbece}
+#flight-nav .nx-strip button[aria-pressed=true]{color:#fff1d8;border-color:#ffbd20;box-shadow:0 0 14em #ff9d00ad,inset 0 0 15em #ff7c0059;text-shadow:0 0 9em #ff9d00;background:#331e04}
+#flight-nav #nx-two{border-radius:22em 0 0 22em}
+#flight-nav #nx-three{border-radius:0 22em 22em 0}
+#flight-nav #nx-mic{display:flex;align-items:center;gap:16em;padding-left:10em;color:#fff0da;border:0;border-right:2em solid #75c4df;width:170em;height:41em;margin-right:23em}
+#nx-mic svg{width:36em;height:42em}
+.nx-flags{position:absolute;bottom:35em;width:215em;height:23em;transform:skew(-30deg);background:linear-gradient(90deg,#e47715 0 24%,transparent 24% 28%,#efe1c7 28% 48%,transparent 48% 52%,#efe1c7 52% 72%,transparent 72% 76%,#e47715 76%)}
+.nx-flags.left{left:74em}.nx-flags.right{right:74em}
+.nx-origin{position:absolute;top:36em;left:50%;transform:translateX(-50%);background:#00111eed;border-radius:10em;padding:6em 14em;max-width:48%;white-space:nowrap}
+.nx-origin b{font-size:18em;letter-spacing:.14em;color:#97dcef}
+#flight-nav #nx-locate{font:700 max(23em,15px) Arial;color:#beefff;background:#06273b;border:1px solid #72cde9;padding:.6em .95em;border-radius:.45em;min-height:46px}
+.nx-origin:has(#nx-locate:not([hidden])){padding:0}
+.nx-credit{position:absolute;bottom:5em;right:48em;text-align:right;background:#021422dd}
+.nx-credit span{font-size:14em;color:#add6df}
+.nx-quick{position:absolute;bottom:290em;left:26em;display:flex;gap:10em}
+#flight-nav .nx-quick button{background:#031320f5;border:1.6em solid #6196ae;border-radius:10em;padding:13em 19em}
+.nx-quick span{font-size:29em;font-weight:bold}
+#flight-nav .nx-quick button{min-height:max(82em,48px);padding:10em 24em}
+#flight-nav #nx-exit{background:#ffb42c;color:#100d07;border:2em solid #ffe8b1;min-width:max(191em,108px);letter-spacing:1em}
+#flight-nav #nx-open{background:#06273b;color:#e3f8ff;border:2em solid #81d5ff}
+#nx-feedback{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);background:#001322f5;padding:.6em 1em;border:1px solid #7dd5f4;border-radius:.5em;font:600 clamp(14px,2.1vh,22px) Arial;max-width:30%;text-align:center}
+body.nav-open #mini{position:fixed;z-index:26;bottom:calc(9.765625 * var(--iv));right:calc(1.85547 * var(--iv));width:calc(38.96484 * var(--iv));height:calc(19.6289 * var(--iv));border:2px solid #93defa;border-radius:10px;--iv:min(1vh,.66667vw)}
+body.nav-open #statusbar:is(.warn,:has(.noack,.feedback)){position:fixed;z-index:28;inset:auto 2% 9% 2%;display:flex;background:#241806;color:#ffdaa3;border-color:#ae762a;min-height:2.7em}
+body.nav-open:not(.monitor) nav{position:fixed;z-index:32;bottom:0;left:0;width:100%;background:#03131e;height:calc(7*var(--u))}
+body.nav-open:not(.monitor) #flight-nav{bottom:calc(7*var(--u))}
+body.nav-open:not(.monitor) #mini{bottom:calc(9.765625 * var(--iv) + 7*var(--u))}
+
+#flight-nav .nx-plate{background:var(--edge)}
+#flight-nav .nx-cue .nx-plate{padding:22em 24em 22em 30em}
+#flight-nav .nx-arrival .nx-plate{padding:16em 18em}
+#flight-nav .nx-frame{pointer-events:none}
+body.monitor.nav-open #mini{clip-path:polygon(0 12%,6% 0,94% 0,100% 12%,100% 88%,94% 100%,6% 100%,0 88%);border-radius:0}
+body.monitor.nav-open #mini #frame-note:before{content:'Camera offline'}
+#nx-world{background:#021323}
+/* Avoid full-screen blur passes on Android's CPU compositor. */
+.software-screen #flight-nav :is(.nx-frame,.nx-housing,.nx-arrow,.nx-compass,.nx-key,.nx-ship){filter:none}
+.software-screen #flight-nav .nx-frame{stroke:#82e4ff}
+.software-screen #flight-nav .nx-plate:before{box-shadow:none}
+.software-screen body.nav-open main,.software-screen body.nav-open .rim{visibility:hidden}
+.software-screen body.nav-open #mini{visibility:visible}
+.software-screen .deck #aft .droid:after{mix-blend-mode:normal}
+.software-screen .deck #snapshot{contain:strict}
+/* One full-height view per task. Keep the two exits and primary actions
+   in the visible viewport when Android resizes it for the keyboard. */
+body.nav-open.nav-entering #mini{visibility:hidden;pointer-events:none}
+#nx-drawer{
+ --gap:clamp(10px,2.4cqh,26px);
+ --line:#376784;
+ position:absolute;inset:0;display:flex;flex-direction:column;gap:var(--gap);
+ pointer-events:auto;background:radial-gradient(ellipse at 52% -25%,#154360,transparent 70%),#04111d;
+ padding:3.3cqh 4cqw 2.6cqh;color:#eef8ff;font:500 clamp(17px,min(1.95cqw,3.2cqh),30px)/1.25 Arial,sans-serif;
+}
+#nx-drawer :is(button,select){
+ display:flex;justify-content:center;align-items:center;gap:.5em;min-width:0;min-height:48px;
+ padding:.62em .95em;border:1px solid var(--line);border-radius:.63em;font-size:1em;
+ color:#e2f6ff;background:#102c40;font-weight:600;letter-spacing:0;
+}
+#nx-drawer button:hover{border-color:#81d7ff}
+#nx-drawer svg{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:1.22em;height:1.22em}
+#nx-drawer .nx-title{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-bottom:var(--gap);border-bottom:1px solid #28485e}
+#nx-title{grid-column:2;margin:0;font:700 1.43em/1.15 Arial,sans-serif;letter-spacing:-.03em;color:#fff5e6;text-align:center}
+#nx-drawer #nx-back{justify-self:start;background:#0d3149;border-color:#58a3c6;color:#aff0ff}
+#nx-drawer :is(#nx-close,#nx-confirm,#nx-go){background:#ffb434;color:#0b1923;border-color:#ffda94;font-weight:bold}
+#nx-drawer #nx-close{justify-self:end}
+#nx-drawer .nx-entry,#nx-drawer .nx-answer,#nx-drawer .nx-route-actions,#nx-drawer .nx-map-tools>div,#nx-route-tools{
+ display:flex;align-items:stretch;gap:.65em;
+}
+#nx-drawer .nx-query{
+ min-width:0;flex:1;display:flex;align-items:center;gap:.65em;padding:0 .45em 0 1em;
+ background:#020d18;border-radius:.8em;border:1.5px solid #64afcf;color:#a1def7;
+}
+#nx-drawer .nx-query:focus-within{border-color:#ffbb46}
+#nx-drawer #nx-search{flex:1;min-width:0;width:0;color:white;outline:none;padding:.64em 0;border:0;background:none;pointer-events:auto;font:500 1.18em/1.2 Arial}
+#nx-search::placeholder{color:#a9c5d7}
+#nx-search::-webkit-search-cancel-button{display:none}
+#nx-drawer #nx-clear{padding:0;width:2em;min-width:44px;font-size:1.5em;font-weight:400;background:transparent;color:#bfeaff;border:none}
+.nx-query:has(:placeholder-shown) #nx-clear{visibility:hidden}
+#nx-drawer #nx-talk{background:#104769;border-color:#58b4e1;min-width:7.5em}
+#nx-drawer .nx-answer{align-items:center}
+#nx-drawer .nx-answer button{font-size:.91em;color:#a7e6ff}
+#nx-drawer #nx-cancel{background:none;color:#c4d6df;border-color:transparent}
+#nx-result{flex:1;min-width:0;margin:0;color:#d5edfb;font-size:1em;line-height:1.22}
+#nx-result.nx-brief{font-size:0}
+#nx-result.nx-brief:before{content:attr(data-brief);font-size:clamp(17px,min(1.95cqw,3.2cqh),30px)}
+.nx-content{min-height:0;flex:1;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+#nx-matches{display:grid;gap:var(--gap);grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));counter-reset:place}
+#nx-drawer #nx-matches button{justify-content:flex-start;gap:.78em;text-align:left;line-height:1.25;background:linear-gradient(125deg,#10364e,#0a2133);font-size:1.14em;overflow-wrap:anywhere}
+#nx-matches button:before{counter-increment:place;content:counter(place);border:1px solid #4885a8;background:#071e30;color:#8de0ff;border-radius:50%;width:2.15em;height:2.15em;display:grid;place-items:center;font-size:.85em;flex:none}
+#nx-matches button:after{content:'';margin-left:auto;border:solid #94d9f6;border-width:.1em .1em 0 0;width:.48em;height:.48em;transform:rotate(45deg);flex:none}
+#nx-drawer :is(.nx-legs,.nx-map-tools,#nx-selection){
+ background:linear-gradient(115deg,#0d293c,#081e2f);border:1px solid #315977;border-radius:.9em;padding:var(--gap);
+ display:flex;flex-direction:column;gap:var(--gap);min-height:0;min-width:0;
+}
+#nx-drawer #nx-selection{padding:2em}
+#nx-drawer #nx-confirm{align-self:flex-end;min-width:11em;font-size:1.08em}
+.nx-stops{position:relative;display:grid;align-items:stretch;flex:1;grid-template-rows:1fr 1fr;min-height:0}
+.nx-stops>div{display:flex;gap:.72em;align-items:center;min-width:0;position:relative;padding-left:1.6em}
+.nx-stops>div:before,.nx-stops:after{content:'';position:absolute;left:.6em;top:50%;transform:translate(-50%,-50%)}
+.nx-stops>div:before{width:.59em;height:.59em;border:.16em solid #83dfff;border-radius:50%}
+.nx-stops>div+div:before{border-color:#ffc154;border-radius:.11em}
+.nx-stops:after{height:calc(50% - 1.2em);top:50%;border-left:2px dotted #65869c}
+.nx-stops :is(small,label){font:600 .9em Arial;color:#95c9e1;width:3em;flex:none}
+.nx-stops strong{font-size:1.25em;overflow-wrap:anywhere}
+#nx-drawer.nx-planning .nx-entry{display:none}
+#nx-advanced{display:grid;gap:var(--gap);grid-template-columns:1.65fr 1fr;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+#nx-drawer .nx-stops select{flex:1;width:100%;background:#041321;display:block;text-overflow:ellipsis;color:#fff;padding-left:.65em}
+#nx-drawer .nx-stops button{color:#a8e8ff}
+#nx-drawer .nx-route-actions button{flex:1}
+#nx-drawer #nx-go{flex:2}
+#nx-drawer .nx-map-tools{justify-content:center}
+.nx-map-tools h3{margin:0;font-size:.83em;letter-spacing:.11em;text-transform:uppercase;color:#9fdcf6}
+#nx-drawer .nx-map-tools button{flex:1;font-size:.91em;padding:.7em .5em}
+#nx-drawer #nx-source{flex:0 0 auto;background:#092032;font-weight:500}
+#nx-drawer .nx-map-tools>div{flex:1}
+#nx-drawer .nx-map-tools .nx-tools-list{flex:2;flex-direction:column;gap:var(--gap)}
+#nx-drawer .nx-tools-list button{justify-content:flex-start;padding-left:1.1em;gap:.8em}
+#nx-drawer .nx-tools-list svg{color:#8cdeff}
+#nx-advanced:has(#nx-route-tools[hidden]){grid-template-rows:minmax(0,1fr)}
+#nx-route-tools{grid-column:1/-1;align-items:center}
+#nx-route-name{flex:1;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#nx-drawer #nx-end{color:#ffc2b9;background:#401f28;border-color:#b05d58}
+.nx-note{display:flex;justify-content:space-between;align-items:center;gap:1em;color:#a1bace;font-size:.73em}
+.nx-note span:first-child{color:#85c2da}
+@container (max-height:590px){
+ #nx-drawer{padding:2cqh 3cqw;--gap:clamp(6px,1.55cqh,10px)}
+ #nx-drawer :is(button,select){min-height:44px;padding:.45em .8em}
+ #nx-drawer #nx-search{padding:.44em 0}
+ #nx-drawer #nx-selection{padding:.72em}
+ #nx-drawer #nx-matches button{font-size:1em}
+ #nx-drawer .nx-note{display:none}
+ #nx-drawer .nx-map-tools h3{display:none}
+ #nx-drawer .nx-map-tools .nx-tools-list{flex-direction:row;flex:1}
+ #nx-drawer .nx-map-tools .nx-tools-list button{justify-content:center;padding-inline:.3em}
+ #nx-drawer .nx-tools-list svg{display:none}
+ #nx-drawer .nx-map-tools button{padding:.38em}
+ #nx-drawer .nx-title{padding-bottom:0;border:0}
+ #nx-drawer .nx-stops strong{font-size:1em}
+}
+@container (max-width:760px){
+ #nx-drawer{font-size:16px;padding-inline:2cqw}
+ #nx-drawer #nx-talk span,.nx-note span:first-child{display:none}
+ #nx-drawer #nx-talk{min-width:48px}
+ #nx-drawer :is(button,select){padding-inline:.55em}
+ #nx-title{font-size:1.15em}
+ #nx-drawer #nx-matches button{font-size:1em;gap:.48em}
+ #nx-drawer .nx-map-tools button{font-size:.84em}
+}
+/* A separate foreground source for Maps. The controller and camera remain on Wi-Fi. */
+#flight-nav .nx-origin:has(#nx-phone:not([hidden])){left:59%;top:33em;display:flex;flex-direction:column;align-items:center;gap:7em;max-width:32%;padding:6em 8em}
+#flight-nav .nx-origin b:empty{display:none}
+#flight-nav #nx-phone{min-height:44px;border-radius:.5em;border:1px solid #72cde9;background:#0b2c43;color:#bcecff;padding:.45em .9em;font:700 max(22em,15px) Arial}
+#flight-nav #nx-phone[aria-pressed=true]{color:#ffd589;border-color:#d99d44}
+#flight-nav #nx-phone.ready{color:#8af5cf;border-color:#66d5ad;background:#07332e}
+
+/* Android video sits behind the map's transparent preview window. */
+html.native-video.software-screen body.monitor.nav-open :is(#flight-nav,#nx-world){background:transparent}
+html.native-video.software-screen body.monitor.nav-open header #mini{background:transparent}
+#nx-gps-panel{bottom:312em;height:78em}
+#nx-gps-panel>div{display:flex;align-items:center;justify-content:space-evenly;background:linear-gradient(120deg,#0b2336,#030c17)}
+#nx-gps-panel #nx-fix-status{font:700 21em Arial;color:#ffbd55}
+#nx-gps-panel .nx-reading{display:flex;gap:8em;align-items:baseline}
+#nx-gps-panel .nx-reading b{font:700 35em Arial;font-variant-numeric:tabular-nums}
+#nx-gps-panel .nx-reading small{font:700 16em Arial;color:#98d9f2}

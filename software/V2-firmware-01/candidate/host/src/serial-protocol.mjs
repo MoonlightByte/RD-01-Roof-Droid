@@ -1,0 +1,15 @@
+export function crc16(text){let crc=0xffff;for(const b of Buffer.from(text,'ascii')){crc^=b<<8;for(let j=0;j<8;j++)crc=(crc&0x8000)?((crc<<1)^0x1021)&65535:(crc<<1)&65535;}return crc;}
+export function encodeLine(fields){const body=fields.join('|');if(!/^[A-Za-z0-9_|-]+$/.test(body)||body.length>123)throw Error('serial output contract');return body+'|'+crc16(body).toString(16).toUpperCase().padStart(4,'0')+'\n';}
+export function decodeLine(line){if(typeof line!=='string'||line.length>256||!/^[\x20-\x7e]+\r?$/.test(line))throw Error('serial format');const s=line.replace(/\r$/,''),k=s.lastIndexOf('|');if(k<0||!/^[a-f\d]{4}$/i.test(s.slice(k+1))||parseInt(s.slice(k+1),16)!==crc16(s.slice(0,k)))throw Error('serial CRC');const fields=s.slice(0,k).split('|');if(fields[0]!=='RV2')throw Error('serial version');return fields;}
+export const states=['UNCOMMISSIONED','UNHOMED','HOMING','READY','PANNING','CENTERING','REFERENCING','HALTED','REFERENCE_FAULT','HARD_FAULT','BENCH_SCAN'];
+const faults=['reference','sensor-wiring','driver','hard-timeout'];
+function integer(s,min,max){if(!/^-?\d+$/.test(s??''))throw Error('serial number');const n=Number(s);if(!Number.isSafeInteger(n)||n<min||n>max)throw Error('serial range');return n;}
+const boot=s=>{if(!/^[a-f\d]{8}$/i.test(s??''))throw Error('boot');return s.toLowerCase();};
+export function parseTelemetry(line){
+ const p=decodeLine(line);if(p.length!==17||p[1]!=='T')throw Error('telemetry fields');const mask=integer(p[5],0,15),ref=Boolean(integer(p[7],0,1)),yaw=integer(p[6],-1,359999),temperature_valid=Boolean(integer(p[11],0,1));
+ if(ref?yaw<0:yaw!==-1)throw Error('unknown yaw contract');
+ const uptime=integer(p[3],0,Number.MAX_SAFE_INTEGER);
+ return {schema:2,boot:boot(p[2]),sequence:uptime,uptime_ms:uptime,state:states[integer(p[4],0,10)],faults:faults.filter((_,j)=>mask&(1<<j)),yaw_deg:ref?yaw/1000:null,reference_valid:ref,hall_active:Boolean(integer(p[8],0,1)),hall_ready:Boolean(integer(p[9],0,1)),temperature_c:temperature_valid?integer(p[10],-200000,200000)/100:null,temperature_valid,onchip_temperature:Boolean(integer(p[12],0,1)),last_command_seq:integer(p[13],0,2147483647),lamp_enabled:Boolean(integer(p[14],0,1)),reference_warning:Boolean(integer(p[15],0,1)),sensors_valid:Boolean(integer(p[16],0,1))};
+}
+export function parseAcknowledgement(line){const p=decodeLine(line);if(p.length!==8||p[1]!=='A')throw Error('ack fields');const mask=integer(p[6],0,15);return {boot:boot(p[2]),sequence:integer(p[3],0,2147483647),accepted:Boolean(integer(p[4],0,1)),state:states[integer(p[5],0,10)],faults:faults.filter((_,j)=>mask&(1<<j)),uptime_ms:integer(p[7],0,Number.MAX_SAFE_INTEGER)};}
+export class LineDecoder{constructor(onLine){this.onLine=onLine;this.text='';this.dropping=false;this.overflowCount=0;}push(chunk){for(const b of chunk){if(b===10){if(!this.dropping&&this.text)this.onLine(this.text);this.text='';this.dropping=false;}else if(!this.dropping){this.text+=String.fromCharCode(b);if(this.text.length>256){this.text='';this.dropping=true;this.overflowCount++;}}}}}

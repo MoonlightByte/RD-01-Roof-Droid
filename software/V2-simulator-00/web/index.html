@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RD01 Simulator</title><link rel="stylesheet" href="/sim/bench.css"></head>
+<body>
+<header><strong>RD01 SIMULATOR</strong><span class="warn">SIMULATED · NO HARDWARE · emulated RP2040 running the real firmware image</span><span id="clock">--</span></header>
+<main>
+<section id="tablet-side">
+ <div class="caption">Cabin tablet <a href="/station" id="open-tablet" target="_blank" rel="noopener">open alone</a></div>
+ <div id="tablet-frame"><iframe id="tablet" title="Tablet"></iframe></div>
+</section>
+<section id="bench-side">
+ <div class="row">
+  <div class="card head-card">
+   <h2>Virtual head (true position, seen from above)</h2>
+   <svg id="top" viewBox="-120 -120 240 240">
+    <circle class="base" r="104"/><circle class="ring" r="82"/>
+    <g id="sensor"><rect x="-5" y="-98" width="10" height="12"/><text y="-104" text-anchor="middle">HALL</text></g>
+    <g id="head"><circle class="dome" r="70"/><circle class="eye" cy="-48" r="15"/><circle class="lens" cy="-48" r="10"/><rect id="magnet" class="magnet" x="-4" y="-80" width="8" height="9"/><rect id="strip" class="strip" x="30" y="-52" width="26" height="6" transform="rotate(52)"/></g>
+    <text class="nose" y="116" text-anchor="middle">car nose is up · 0° = magnet at sensor</text>
+   </svg>
+   <dl class="kv"><dt>True head angle</dt><dd id="b-head">--</dd><dt>Firmware heading</dt><dd id="b-yaw">--</dd><dt>Unreported slip</dt><dd id="b-slip">--</dd><dt>Field at sensor</dt><dd id="b-field">--</dd></dl>
+  </div>
+  <div class="card">
+   <h2>Pico pins</h2>
+   <div class="pins"><span id="p-step">STEP GP2</span><span id="p-dir">DIR GP3</span><span id="p-enn">EN_N GP6</span><span id="p-home">HOME GP13</span><span id="p-lamp">LAMP GP17</span></div>
+   <h2>Controller (from its own telemetry)</h2>
+   <dl class="kv"><dt>State</dt><dd id="b-state">--</dd><dt>Faults</dt><dd id="b-faults">--</dd><dt>Uptime</dt><dd id="b-uptime">--</dd><dt>Last reset</dt><dd id="b-reset">--</dd><dt>Flash erase / program</dt><dd id="b-flash">--</dd><dt>UART overruns</dt><dd id="b-overrun">--</dd></dl>
+   <h2>TMC2209 driver model</h2>
+   <dl class="kv"><dt>Outputs</dt><dd id="b-driver">--</dd><dt>Run / hold request</dt><dd id="b-current">--</dd><dt>Microsteps</dt><dd id="b-micro">--</dd><dt>STEP pulses seen / lost</dt><dd id="b-steps">--</dd><dt>Register writes (IFCNT)</dt><dd id="b-ifcnt">--</dd></dl>
+  </div>
+ </div>
+ <div class="row">
+  <div class="card">
+   <h2>Bench actions</h2>
+   <div class="buttons">
+    <button data-action="commission" id="commission">Commission virtual droid</button>
+    <button data-action="reset">Reset Pico (RUN pin)</button>
+    <button data-action="power" data-toggle="powered">Pico power</button>
+    <button data-action="factory" class="danger">Erase commissioning record</button>
+   </div>
+   <p id="job" class="small">Commissioning idle.</p>
+   <div id="vehicle-tools" hidden>
+    <h2>Simulated car <span id="vehicle-state"></span></h2>
+    <div class="buttons">
+      <button data-action="dongle_button">Open pairing</button>
+      <button data-cue="rear">Reverse</button><button data-cue="left">Signal left</button>
+      <button data-cue="right">Signal right</button><button data-cue="off">Drive straight</button>
+    </div>
+   </div>
+   <h2>Inject faults</h2>
+   <div class="buttons" id="faults">
+    <button data-fault="hallWire" data-value="open">Hall wire open</button>
+    <button data-fault="hallWire" data-value="short">Hall shorted low</button>
+    <button data-fault="driverUartCut" data-bool>Driver UART cut</button>
+    <button data-fault="driverPower" data-bool data-invert>Driver power lost</button>
+    <button data-fault="driverOvertempWarning" data-bool>Driver temp warning</button>
+    <button data-fault="driverOvertemp" data-bool>Driver over-temp</button>
+    <button data-fault="motorUnplugged" data-bool>Motor unplugged</button>
+    <button data-fault="jam" data-bool>Head jammed</button>
+    <button data-fault="linkCut" data-bool>Slip-ring link cut</button>
+    <button data-fault="linkErrorRate" data-value="0.02">Link noise 2%</button>
+   </div>
+   <div class="buttons">
+    <button data-slip="-15">Slip head −15°</button><button data-slip="-2">−2°</button><button data-slip="2">+2°</button><button data-slip="15">Slip head +15°</button>
+    <button data-host>Host service</button><button data-camera>Camera feed</button>
+   </div>
+   <div class="sliders">
+    <label>Chip temperature <output id="o-temp"></output><input id="s-temp" type="range" min="-10" max="70" step="1" value="27"></label>
+    <label>Speed <output id="o-speed"></output><input id="s-speed" type="range" min="0.25" max="3" step="0.25" value="1"></label>
+    <label>Gear backlash ° <output id="o-lash"></output><input id="s-lash" type="range" min="0" max="2" step="0.1" value="0.3"></label>
+    <label>Magnet peak mT <output id="o-peak"></output><input id="s-peak" type="range" min="5" max="80" step="1" value="40"></label>
+   </div>
+  </div>
+  <div class="card log-card">
+   <h2>Serial link (commands and replies; telemetry and clock probes hidden)</h2>
+   <pre id="traffic"></pre>
+   <h2>Bench events</h2>
+   <pre id="events"></pre>
+  </div>
+ </div>
+ <p class="small" id="firmware"></p>
+</section>
+</main>
+<script type="module" src="/sim/bench.mjs"></script>
+</body></html>

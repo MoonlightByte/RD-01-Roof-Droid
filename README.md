@@ -2,9 +2,7 @@
 
 A 3D-printed camera droid that rides on the roof of a BMW i3. Its head turns all the way around, and a camera behind its eye sends a live picture to a tablet inside the car.
 
-![RD-01 in blue and silver](guides/pictures/finished-look.png)
-
-*Computer drawing of the color scheme. Ours is painted this way.*
+![the finished droid on the bench](guides/pictures/real-droid.jpg)
 
 | | |
 |---|---|
@@ -22,14 +20,38 @@ A 3D-printed camera droid that rides on the roof of a BMW i3. Its head turns all
 - Checked on the bench and on a parked car.
 - **Not tested:** driving, heavy rain, and how hard the roof mount can be pulled.
 - **Known fault:** our motor driver drops out now and then. The cause has not been found.
-- **Software is not here yet.** It needs a cleanup first. Without it you can build the droid, but it will not run.
+- **Software:** it is all here, but setting it up takes Linux command-line work. We have only done it on our own droid. See [`software`](software).
+- **Heat:** the head stops turning when the controller in the base passes 40 °C. Ours reached that on a sunny December morning.
 
 **Mark 2 is in development.** It is a new set of printed parts with more room between them, better drainage and a twist lock for the roof. It has not been built or tested, so it is not in this repository.
+
+## Drawing and real thing
+
+![left: 3D render, right: the real droid](guides/pictures/render-and-real.jpg)
+
+![left: 3D render on the car, right: the real droid on the car](guides/pictures/film-car-and-real-roof.jpg)
+
+The black ring under the droid in the first drawing is film decoration. It is not part of this build.
+
+## The app
+
+RD01 Co-pilot runs on an Android tablet in the car. It needs no internet and no account: maps, speech and camera all work on the droid's own Wi-Fi.
+
+| | |
+|---|---|
+| ![main screen](guides/pictures/app/bridge.jpg) **Bridge:** camera, what the droid sees, talk to it | ![map of Southern California](guides/pictures/app/maps.jpg) **Maps:** offline, Southern California only |
+| ![head screen](guides/pictures/app/head.jpg) **Head:** turn it left, front, right or rear | ![vision screen](guides/pictures/app/vision.jpg) **Vision:** objects found by the camera |
+| ![vehicle screen](guides/pictures/app/vehicle.jpg) **Vehicle:** battery, range and doors | ![telemetry screen](guides/pictures/app/live.jpg) **Telemetry:** speed and steering |
+| ![power screen](guides/pictures/app/power.jpg) **Power:** the car's batteries | ![sightline screen](guides/pictures/app/sight.jpg) **Sightline:** where the camera would look in a turn |
+| ![health screen](guides/pictures/app/health.jpg) **Health:** temperatures and faults | ![circuit check screen](guides/pictures/app/circuit.jpg) **Circuit check:** shows where a fault sits |
+
+*These are the real app screens with made-up data. The camera picture in them is a 3D render.*
 
 ## What is here
 
 | Folder | What is in it |
 |---|---|
+| [`software`](software) | the code for the Pico, the Pi and the Android app |
 | [`print`](print) | 57 files to print, sorted by where they go |
 | [`circuit-board`](circuit-board) | order files, parts list, circuit diagram, KiCad design |
 | [`guides/SHOPPING.md`](guides/SHOPPING.md) | everything to buy, with every screw |
@@ -42,7 +64,7 @@ A 3D-printed camera droid that rides on the roof of a BMW i3. Its head turns all
 2. Order the circuit board and the parts.
 3. Print the parts. Start with the small ones, to see how your printer's holes and fits come out.
 4. Solder and test the circuit board on the bench.
-5. Build the base and the head, then test everything **with the shell still open**.
+5. Load the software, build the base and the head, then test everything **with the shell still open**.
 6. Close the shell and fit the dome.
 7. Check the roof mount on your car before you glue or tape anything.
 

@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>RD01 Co-pilot</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/nav-hud.css">
+<link rel="stylesheet" href="/deck.css">
+<link rel="stylesheet" href="/vehicle.css">
+</head>
+<body class="offline monitor deck">
+<div id="person-alert" aria-live="polite" hidden></div>
+<div id="capture-note" role="status" hidden></div>
+<svg class="defs" aria-hidden="true">
+ <defs>
+  <linearGradient id="g-car" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b2428"/><stop offset=".5" stop-color="#3a474c"/><stop offset="1" stop-color="#1b2428"/></linearGradient>
+  <symbol id="car" viewBox="-60 -110 120 220">
+   <path class="car-body" d="M-34-98Q0-110 34-98Q46-80 46-40V70Q46 98 30 104H-30Q-46 98-46 70V-40Q-46-80-34-98Z"/>
+   <path class="car-glass" d="M-32-52Q0-66 32-52L27-20H-27Z"/><path class="car-glass" d="M-27 52H27L31 78Q0 88-31 78Z"/>
+   <path class="car-roof" d="M-28-16H28V48H-28Z"/>
+   <path class="car-lamp front" d="M-36-94l14-5M36-94l-14-5"/><path class="car-lamp rear" d="M-40 98l16 4M40 98l-16 4"/>
+   <circle class="car-droid" cy="14" r="9"/>
+  </symbol>
+ </defs>
+</svg>
+
+<svg aria-hidden="true" class="rim" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" stroke="#7ad6f6" stroke-width="1.7">
+<defs><g id="rim-half"><path d="M12 123V35L34 13H149 M52 4v20M4 66h20 M449 13H689M570 7V22 M12 777v85l25 25h77M6 832h14M12 343v214M6 450h15"/><path d="M30 80H522l14-9h55M30 789h152" stroke="#34627a" stroke-width="1.3"/><path d="M222 13h126M356 13h22M13 170v110M12 652v78" opacity=".5" stroke-dasharray="2 6" stroke-width="5"/></g></defs>
+<use href="#rim-half"/><use href="#rim-half" transform="translate(1440 0)scale(-1 1)"/><path d="M720 3v19M680 13h80"/></svg>
+<header>
+ <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph pilot-mark"><path d="M2 16a10 10 0 0 1 20 0zM1 20h22"/><circle cx="12" cy="11" r="2.1"/></svg><span id="brand-name">RD01</span><button id="mini" type="button" aria-label="Open camera" hidden></button></div>
+ <div class="where"><strong id="screen-name">BRIDGE</strong><button id="mode" type="button" class="mode" disabled>MODE UNKNOWN</button></div>
+ <div class="right"><button id="shot" type="button" class="capture" aria-label="Take a picture of the screen" hidden><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button id="record" type="button" class="capture" aria-label="Record a video of the screen" hidden><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle class="dot" cx="12" cy="12" r="4.5"/></svg></button><button id="talk" type="button" class="mode talk" hidden><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-3 0h6"/></svg><span>VOICE</span></button><button id="sound" type="button" class="mode"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><span>SOUND ON</span></button><span id="sim-tag" class="chip sim" hidden>SIMULATED</span><span id="connection" class="bad">NO LINK</span><time id="pilot-time"></time></div>
+</header>
+
+<main>
+<!-- 1 BRIDGE -->
+<section id="p-bridge" class="page two">
+ <div class="panel col" id="flight-camera">
+  <div id="local-tools">
+   <svg viewBox="0 0 160 100" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+     <path d="M18 40Q80 -12 142 40" opacity=".25"/>
+     <path d="M37 57Q80 21 123 57" opacity=".52"/>
+     <path d="M55 73Q80 51 105 73"/>
+    </g>
+    <circle cx="80" cy="86" r="6" fill="currentColor"/>
+   </svg>
+   <h3>Waiting for RD01</h3>
+   <div id="power-strip" role="status">
+    <div class="power-label"><b id="power-stage">Waiting for the station</b><span id="power-time">0 s</span></div>
+    <div id="power-meter" role="progressbar" aria-label="Startup checks" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1">
+      <span>App</span><span>Pi link</span><span>Pico</span><span>Camera</span><span>Video</span>
+    </div>
+    <p id="power-note">Controller and video will be checked on connection.</p>
+   </div>
+   <button class="btn" id="power-scan" type="button" hidden>Allow Wi-Fi scan assistance</button>
+   <div class="grid2">
+    <button type="button" class="btn" id="local-link">LINK SETTINGS</button>
+    <button type="button" class="btn" id="local-history">TABLET LOG</button>
+   </div>
+  </div>
+  <div id="power-online" hidden></div>
+  <button id="bridge-camera" type="button" aria-label="Expand camera in Vision">
+   <span id="cam-direction" hidden></span><span id="camera-fps" hidden></span><span class="expand-frame"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span>
+  </button>
+  <div id="bridge-looks" role="group" aria-label="Turn the head" hidden>
+   <button type="button" data-look="front">FRONT</button><button type="button" data-look="left">LEFT</button><button type="button" data-look="right">RIGHT</button><button type="button" data-look="rear">REAR</button>
+  </div>
+  <svg id="around" class="ring-view" viewBox="-290 -250 580 500">
+   <circle class="ring" r="196"/>
+   <g class="compass"><text y="-222">FRONT</text><text y="240">REAR</text><text x="-248" y="6">LEFT</text><text x="250" y="6">RIGHT</text>
+    <path d="M0-208V-184M0 184V208M-208 0H-184M184 0H208"/></g>
+   <path id="cone" class="cone" hidden d=""/>
+   <use href="#car" x="-58" y="-106" width="116" height="212"/>
+   <g id="marks"></g>
+   <text id="around-big" class="big" y="150" hidden>OBSERVATIONS UNAVAILABLE</text>
+  </svg>
+  <p id="around-note" class="foot">Waiting for data</p>
+ </div>
+ <div id="bridge-info">
+  <div id="aft" data-eye="offline"><span id="eye-tag"></span>
+   <div class="droid-slot big"></div>
+  </div>
+  <div class="comms" id="comms">
+   <div class="comms-label"><strong id="comms-source">RD01</strong><span id="comms-topic">COMMS</span><div class="wave" id="wave" aria-hidden="true"></div></div>
+   <p class="line" id="msg-bridge" aria-live="polite"></p>
+   <div class="comm-actions">
+    <button id="pilot-yes" type="button" hidden>Yes</button>
+    <button id="pilot-no" type="button" hidden>Not now</button>
+    <button id="pilot-call" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11v1a7 7 0 0 0 14 0v-1M12 19v3"/></svg><span>Talk to RD01</span></button>
+    <button type="button" id="pilot-repeat" hidden><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M3 5v6h6M3.5 11a8.5 8.5 0 1 1 1.8 7"/></svg>Repeat</button>
+   </div>
+   <ul id="comms-log" hidden></ul>
+  </div>
+ </div>
+ <section id="bench-line" hidden aria-label="Recorded work to home drive">
+  <div><strong id="bench-title">Drive home</strong> <span id="bench-clock"></span></div>
+  <progress id="bench-meter" value="0" max="1" aria-label="Drive time"></progress>
+  <div id="bench-values"></div><div id="bench-result"></div>
+  <div id="bench-buttons">
+    <button type="button" id="bench-preview">Screen only</button>
+    <button type="button" id="bench-live">Live head setup</button>
+    <button type="button" id="bench-segments" hidden>Live turns</button>
+    <button type="button" id="bench-end">Close</button>
+  </div>
+ </section>
+ <div id="pilot-actions">
+  <div id="pilot-queries">
+   <button id="pilot-seen" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M1.5 12Q12-3 22.5 12Q12 27 1.5 12Z"/><circle cx="12" cy="12" r="3.1"/></svg>What do you see?</button>
+   <button id="pilot-status" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Status</button>
+  </div>
+  <button id="trip-strip" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M3 20 11 3l10 17-10-4Z"/></svg><span class="maneuver"><strong id="guide-distance"></strong><span id="guide-main"></span></span><span class="arrival"><strong id="guide-eta"></strong><span id="guide-side"></span></span><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph chevron"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button type="button" id="map-toggle" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph radar-icon"><path d="M21.7 10A10 10 0 1 1 15 2.45M17.9 11A6 6 0 1 1 13 6.1M12 12l9-9"/><circle cx="12" cy="12" r="1.5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph camera-icon"><path d="M3 6h13v12H3zM16 10l6-4v12l-6-4"/></svg><span>Around you</span></button>
+  <button id="reconnect-bridge" type="button" hidden>Reconnect</button>
+  <button type="button" id="bench-open" hidden>Drive replay</button>
+  <div id="pilot-vehicle"><small>VEHICLE</small><strong id="pilot-link">No link</strong></div>
+ </div>
+ <div class="foot-row" id="instruments">
+  <div class="triple">
+   <button type="button" id="read-heading"><small>HEADING</small><strong id="b-head">—</strong></button>
+   <button type="button" id="read-state"><small>HEAD</small><strong id="b-state">NO DATA</strong></button>
+   <button type="button" id="read-aux"><small id="aux-title">PICO</small><strong id="b-target">—</strong></button>
+  </div>
+  <button id="door" type="button" class="btn act door" disabled><b>DOOR CHECK</b><small id="door-sub">Parked only</small></button>
+ </div>
+</section>
+
+<!-- 2 HEAD -->
+<section id="p-head" class="page two" hidden>
+ <div class="col gap" id="head-left">
+  <div id="head-camera"><button id="behavior-tab" type="button" class="btn" hidden>BEHAVIOR</button></div>
+  <div class="panel" id="head-pad">
+  <svg id="dial" class="ring-view dial" viewBox="-320 -255 640 510">
+   <circle class="ring" r="186"/>
+   <g class="compass"><text y="-212">FRONT 0°</text><text y="232">REAR 180°</text><text x="-246" y="-4">LEFT</text><text x="-246" y="20">90°</text><text x="248" y="-4">RIGHT</text><text x="248" y="20">90°</text>
+    <path d="M0-198V-174M0 174V198M-198 0H-174M174 0H198"/></g>
+   <use href="#car" x="-54" y="-99" width="108" height="198"/>
+   <g id="lock" hidden><rect x="-62" y="-34" width="124" height="68" rx="10"/><text id="lock-top" y="-4">HOME</text><text id="lock-bottom" y="20">REQUIRED</text></g>
+   <g id="target" hidden><path class="target" d="M-13-204L13-204L0-180Z"/></g>
+   <g id="estimated-pointer" hidden>
+    <path d="M0-183 L-22-116 L0-130 L22-116 Z" fill="var(--amber)" stroke="#07262b" stroke-width="2.5"/>
+    <path d="M0-128 V-14" stroke="#10242b" stroke-width="10"/>
+    <path d="M0-132 V-14" stroke="var(--amber)" stroke-width="5" stroke-linecap="round"/>
+    <circle r="14" fill="#0b2026" stroke="var(--amber)" stroke-width="4"/>
+    <circle r="5" fill="var(--amber)"/>
+   </g>
+   <g id="pointer" hidden><path class="pointer" d="M-13-168L13-168L0-196Z"/></g>
+  </svg>
+   <div class="col">
+  <div class="head-read"><strong id="h-est">HEAD NOT HOMED</strong><span class="amber-bar" id="h-target">TARGET —</span><span id="h-state" class="pill">NO DATA</span><small>Step counter · no encoder</small></div>
+    <div class="quick" role="group" aria-label="Turn the head"><button type="button" class="btn" data-look="left">LEFT</button><button type="button" class="btn" data-look="front">FRONT</button><button type="button" class="btn" data-look="right">RIGHT</button><button type="button" class="btn" data-look="rear">REAR</button></div>
+    <div class="home-row"><button type="button" class="btn" id="head-home">HOME</button><p id="dial-hint" class="foot">Waiting for the droid</p></div>
+   </div>
+  </div>
+ </div>
+ <section id="behavior-panel" class="panel col" hidden>
+  <div class="behavior-title"><h2>BEHAVIOR</h2><span id="behavior-power">MOTION OFF</span></div>
+  <div class="behavior-modes">
+   <button type="button" data-behavior="desk">Desk</button>
+   <button type="button" data-behavior="parked">Parked</button>
+   <button type="button" data-behavior="driving">Driving</button>
+   <button type="button" data-behavior="sentry">Sentry</button>
+  </div>
+  <div class="behavior-readout">
+   <div><strong id="behavior-state">Checking</strong><p id="behavior-summary"></p></div>
+   <div class="droid-slot small"></div>
+  </div>
+  <div class="behavior-inputs">
+   <span>CAMERA<b id="behavior-vision">—</b></span>
+   <span>HOME<b id="behavior-home">—</b></span>
+   <span>CONTROLLER<b id="behavior-temp">—</b></span>
+  </div>
+  <p id="behavior-reason" role="status"></p>
+  <div id="behavior-actions" class="grid2">
+   <button type="button" class="btn" id="behavior-sleep">SLEEP</button>
+   <button type="button" class="btn" id="behavior-survey">LOOK AROUND</button>
+  </div>
+  <button type="button" class="btn ready" id="behavior-arm" hidden>ENABLE HEAD MOTION</button>
+  <p id="behavior-event"></p>
+  <div id="behavior-confirm" role="group" aria-labelledby="confirm-title" hidden>
+   <h2 id="confirm-title">START HEAD MOTION?</h2>
+   <p>Homing can turn the head a full rotation. Keep the entire path clear. Stay with RD01 and use STOP HEAD to stop.</p>
+   <button type="button" class="btn confirm" id="behavior-start">PATH CLEAR · START</button>
+   <button type="button" class="btn" id="behavior-cancel">CANCEL</button>
+  </div>
+ </section>
+ <div id="head-diagnostics" class="panel col">
+  <div class="msg-row"><p class="msg" id="msg-head"></p><div class="droid-slot small"></div></div>
+  <div id="motor-panel" hidden>
+   <div class="motor-title"><strong>HEAD MOTOR</strong><small id="m-label">DRIVER REPORT</small></div>
+   <div class="motor-data">
+    <div><small>RUN SETTING</small><b id="m-run">—</b></div>
+    <div><small>HOLD SETTING</small><b id="m-hold">—</b></div>
+    <div><small>STEP PULSES</small><b id="m-steps">—</b></div>
+    <div><small>HALL PASSES</small><b id="m-passes">—</b></div>
+   </div>
+   <dl class="rows"><dt>STALLGUARD</dt><dd id="m-load">—</dd><dt>DRIVER HEAT</dt><dd id="m-warn">—</dd></dl>
+  </div>
+  <div class="grid2" id="motion-controls">
+   <button id="acquire" type="button" class="btn act"><b>DROID ON</b><small id="acquire-sub">Waiting for the droid</small></button>
+   <button id="release" type="button" class="btn act"><b>RELEASE CONTROLS</b><small>Head returns to centre</small></button>
+   <button id="centre" type="button" class="btn act"><b>CENTRE HEAD</b><small>Face forward</small></button>
+   <button id="sweep" type="button" class="btn act"><b>LOOK AROUND</b><small>One turn, four stops</small></button>
+   <button id="recover" type="button" class="btn act"><b>RECOVER CENTRE</b><small>Re-check HOME</small></button>
+   <div class="lamp"><span><b>AMBER LAMP</b><small id="lamp-note">Commanded OFF</small></span><span class="seg"><button id="lamp-on" type="button">ON</button><button id="lamp-off" type="button" class="sel">OFF</button></span></div>
+  </div>
+  <dl class="rows"><dt>HOME SENSOR</dt><dd id="h-magnet">—</dd><dt>FAULTS</dt><dd id="h-faults">—</dd><dt>STATUS</dt><dd id="control-reason">—</dd></dl>
+ </div>
+</section>
+
+<!-- 3 VISION -->
+<section id="p-vision" class="page vision" hidden>
+ <div class="panel col">
+  <div class="bar"><button type="button" id="vision-expand" class="mode">Expand</button><span id="v-head">HEAD —</span><span id="v-age">no frame</span></div>
+  <div id="frame"><div id="picture">
+    <canvas id="snapshot" width="1280" height="720"></canvas><div id="boxes"></div>
+    <span id="live" hidden>LIVE</span><span id="frame-note">No picture</span>
+   </div></div>
+ </div>
+ <div class="col gap">
+  <div class="panel col">
+   <div class="scene-tabs" role="group" aria-label="Vision filters">
+    <button data-scene="road" aria-pressed="true">Road</button><button data-scene="all" aria-pressed="false">All</button><button data-scene="collection" aria-pressed="false">Discoveries</button>
+   </div>
+   <div id="scene-catalogue" hidden>
+    <div class="scene-score"><strong id="scene-count"></strong><button id="scene-clear">Reset</button></div>
+    <ul id="scene-names"></ul>
+   </div>
+   <ul id="v-list" class="obs"></ul>
+   <p class="foot amber">Direction only. No distance. Can miss objects.</p>
+   <p class="view"><strong id="v-view">HEAD UNKNOWN</strong></p>
+   <div class="stream-info"><b id="stream-data">Waiting for stream</b><span id="stream-detail"></span></div>
+   <button id="surface-option" type="button" class="btn" hidden>Bridge video</button>
+   <div id="avc-tools" hidden>
+    <select id="avc-rate" aria-label="Trial bitrate"><option value="2">2 Mbps</option><option value="4" selected>4 Mbps</option><option value="6">6 Mbps</option></select>
+    <button class="btn" id="avc-start" disabled>TEST H.264</button>
+    <button class="btn" id="avc-end" hidden>END TEST · RETURN TO JPEG</button>
+    <small>Parked bench only · Switching interrupts video</small>
+   </div>
+   <div class="grid2"><label class="toggle"><input id="labels" aria-label="Camera labels" type="checkbox" checked><span></span>LABELS</label><button id="save" type="button" class="btn">SAVE PICTURE</button></div>
+  </div>
+  <div class="panel msg-row"><div class="droid-slot small"></div><p class="msg plain" id="msg-vision"></p></div>
+ </div>
+</section>
+
+<!-- 4 HEALTH -->
+<section id="p-health" class="page health" hidden>
+ <div id="system-sheet" class="apair" hidden>
+  <div class="apad"><div class="akicker">RD01 · LIVE READINGS</div><h1 id="check-title">System check</h1><div class="system-droid"></div><p id="check-note"></p></div>
+  <div class="apad"><div class="akicker">SOURCE STATUS</div><dl class="alist" id="check-list"></dl>
+    <button id="close-check">‹ Back to Health</button></div>
+ </div>
+ <div id="circuit-sheet" class="apair" hidden>
+  <div class="apad"><svg id="circuit-map" viewBox="0 0 858 560" role="img" aria-label="Circuit path"></svg></div>
+  <div class="apad"><div class="akicker">WHERE IT STOPS</div><h1 id="circuit-title">Checking</h1><b id="circuit-where"></b><p id="circuit-detail"></p><p id="circuit-since"></p>
+   <div class="akicker" id="circuit-heading"></div><ol id="circuit-checks"></ol></div>
+ </div>
+ <div class="panel col">
+  <div class="bar"><button id="system-detail" class="mode">SYSTEM CHECK ›</button><span id="hl-age">no report</span></div>
+  <div class="tile"><small>PICO TEMPERATURE</small><strong id="t-temp">—</strong><svg id="spark" viewBox="0 0 300 60" preserveAspectRatio="none"><polyline id="spark-line" points=""/></svg></div>
+  <div class="tile"><svg id="pi-spark" viewBox="0 0 300 60" preserveAspectRatio="none"><polyline id="pi-line"/></svg><small>RASPBERRY PI</small><strong id="hh-temp">—</strong><span id="hh-note">Not reported</span></div>
+  <div class="tile"><small>CONTROLLER</small><strong id="t-uptime">—</strong><span id="t-boot">—</span></div>
+ </div>
+ <div class="panel col">
+  <div class="msg-row"><div class="droid-slot mid"></div><span id="hl-state" class="pill">NO DATA</span></div>
+  <dl class="rows"><dt>ENCLOSURE TEMP</dt><dd id="hl-encl">—</dd><dt>HOME SENSOR</dt><dd id="t-hall">—</dd><dt>HOME REFERENCE</dt><dd id="t-reference">—</dd><dt>LAMP COMMAND</dt><dd id="t-lamp">—</dd></dl>
+ </div>
+ <div class="panel span events-row">
+  <div><h3>ACTIVE FAULTS <strong id="hl-faults">—</strong></h3>
+   <div class="latches"><span id="fault-reference">REFERENCE</span><span id="fault-sensor-wiring">SENSOR</span><span id="fault-driver">DRIVER</span><span id="fault-hard-timeout">TIMEOUT</span></div>
+   <ul id="alerts" class="alerts"></ul></div>
+  <div><h3><span id="event-title">RECENT EVENTS</span></h3><ul id="events" class="events"></ul><div id="sentry-history" hidden><h3>SENTRY LOG</h3><ul id="sentry-log" class="events"></ul></div></div>
+  <div class="col"><button id="export" type="button" class="btn">EXPORT LOG</button></div>
+ </div>
+</section>
+
+<!-- 5 LINK -->
+<section id="p-link" class="page link" hidden>
+ <div class="panel span topo">
+  <div class="node"><i class="ico tablet"><svg viewBox="0 0 110 68" fill="none" stroke="#8adaff" stroke-width="1.7" aria-hidden="true"><rect x="8" y="7" width="90" height="54" rx="2"/><path stroke="#ffbb37" stroke-width="3" d="M20 34h15l6-14 8 27 9-17 4 4h20"/><circle cx="104" cy="34" r="1"/></svg></i>TABLET</div><div class="wire" id="w-tablet"><b>Station link</b><span id="l-tablet">—</span></div>
+  <div class="node"><i class="ico host"><svg viewBox="0 0 90 70" fill="none" stroke="#8adaff" stroke-width="1.5" aria-hidden="true"><path d="M2 19H16V44H2M20 68V53H32V68M44 68V53H57V68M71 68V43H87M87 33H71V15H87M37 24h22v22H37Z M16 33H37M28 53V42H37M51 53V46M59 31H70M59 39H80"/><path stroke="#ffbd41" stroke-dasharray="2 2" stroke-width="4" d="M10 8H72"/></svg></i>DROID COMPUTER</div><div class="wire" id="w-ctrl"><b>Serial</b><span id="l-ctrl">—</span></div>
+  <div class="node"><div class="droid-slot small"></div>HEAD CONTROLLER</div>
+  <p id="l-summary">Not connected</p>
+ </div>
+ <div class="panel"><h2 class="tab">DROID LINK</h2>
+  <dl class="rows wide"><dt>Tablet round-trip</dt><dd id="l-rtt">—</dd><dt>Report age</dt><dd id="t-age">—</dd><dt>Controller round-trip</dt><dd id="l-crtt">—</dd><dt>Control session</dt><dd id="l-session">—</dd></dl>
+  <div class="tones"><span>SOUNDS</span><button type="button" class="btn" data-tone="info">CHATTER</button><button type="button" class="btn" data-tone="ok">CLEAR</button><button type="button" class="btn" data-tone="notice">NOTICE</button><button type="button" class="btn" data-tone="alert">ALERT</button></div></div>
+ <div class="panel col"><h2 class="tab">CONNECTION</h2>
+  <button id="pair-toggle" type="button" class="btn" hidden>CHANGE PAIRING</button>
+  <form id="pair-form" class="pair"><input id="token" type="password" autocomplete="off" placeholder="Pairing token" aria-label="Pairing token"><button class="btn" type="submit">PAIR TABLET</button></form>
+  <p id="pair-note" class="foot">Paired for this session.</p>
+  <button id="reconnect" type="button" class="btn">RECONNECT</button>
+  <div class="grid2"><button type="button" class="btn" id="test-speech" hidden>TEST SPEECH</button>
+  <button type="button" class="btn" id="voice-settings" hidden>SETTINGS</button></div>
+  <p class="foot"><span id="client-build">Local link only</span> · Protocol <span id="protocol">RV2</span>.</p></div>
+</section>
+
+<!-- Trips, local maps and route preferences -->
+<section id="p-car" class="page two" hidden>
+ <div class="atlas-page" id="drive-desk">
+  <div class="arow atabs">
+    <button data-desk="summary" class="chosen">Trip</button><button data-desk="route">Local map</button>
+    <button data-desk="energy">Efficiency</button><button data-desk="settings">Places &amp; EV</button>
+    <button id="regional-map">Maps ›</button>
+  </div>
+  <div class="apair" id="desk-summary">
+    <div class="apad">
+      <div class="akicker" id="trip-time"></div><h1 id="trip-title"></h1>
+      <div class="ametrics"><div>FORECAST<strong id="trip-forecast">—</strong></div><div>ARRIVED<strong id="trip-actual">—</strong></div></div>
+      <div class="meter"><i id="trip-fill"></i></div>
+      <div class="trip-vehicle" aria-hidden="true"></div><div class="arow"><span id="trip-length"></span><b id="trip-points"></b></div>
+      <p id="trip-note"></p>
+      <div class="arow abottom"><button id="trip-older">‹ Older</button><button id="trip-newer">Newer ›</button><button data-desk="route" class="primary">Plan a route</button></div>
+    </div>
+    <div class="apad">
+      <div class="akicker">RETURN ESTIMATE</div><h1>Can I get home?</h1>
+      <dl class="alist"><dt id="now-source">Charge now</dt><dd id="now-charge"></dd><dt>Usual return</dt><dd id="return-cost"></dd><dt>Estimated at home</dt><dd id="return-charge"></dd><dt>Reserve</dt><dd id="trip-reserve"></dd></dl>
+      <p id="return-note"></p>
+      <div class="arow abottom"><button data-desk="settings">Battery settings</button><button id="summary-atlas">Open Atlas</button></div>
+    </div>
+  </div>
+  <div class="apair" id="desk-route" hidden>
+    <div class="starfield" id="route-map">
+      <canvas id="route-chart" aria-label="Route map. Tap to place a destination."></canvas>
+      <div class="star-tools"><button id="route-in" aria-label="Zoom in">+</button><button id="route-out" aria-label="Zoom out">−</button><button id="route-fit" aria-label="Fit route">◎</button></div>
+      <div class="chart-note"><span>Offline estimates · No turn restrictions or live traffic</span><span>US Census · Mapzen</span></div>
+    </div>
+    <div class="apad" id="route-panel">
+      <div class="map-flag"><span class="crosshair">✦</span> RIVERSIDE <span id="gps-label">Offline map</span></div>
+      <h1 id="route-heading">Plan a trip</h1>
+      <label>From<select id="route-origin" aria-label="Route origin"></select></label>
+      <label>To<select id="choose-place" aria-label="Destination"></select></label>
+      <div class="arow route-actions"><button id="set-route" class="primary">Plan route</button><button id="clear-route">End</button></div>
+      <div class="arow" id="save-map-pin" hidden><button id="pin-home">Save as Home</button><button id="pin-work">Save as Work</button></div>
+      <p id="route-data"></p><p id="route-memory"></p>
+      <button id="route-places">Places &amp; location</button>
+      <button id="show-charge" aria-expanded="false">Charging stops ＋</button>
+      <div id="charge-detail" hidden>
+      <div class="arow"><div class="akicker">CHARGERS</div><select id="plug-type" aria-label="Charging type"><option value="any">All types</option><option value="ac">AC</option><option value="dc">DC fast</option></select></div>
+      <b id="plug-name"></b><p id="plug-info"></p>
+      <div class="arow abottom"><button id="prev-plug">‹ Prev</button><button id="next-plug">Next ›</button><button id="via-plug">Via charger</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="apair" id="desk-settings" hidden>
+    <div class="apad">
+      <div class="akicker">LOCATION &amp; TRIPS</div><h1 id="location-status">Location off</h1>
+      <p id="gps-help">Save encrypted places. Network location may need internet when GPS hardware is absent.</p>
+      <div class="arow"><button id="gps-enable" class="primary">Enable location</button><button id="gps-off">Turn off</button></div><button id="record-trips" hidden>Track trips in background</button><p id="record-status" hidden></p>
+      <button id="phone-trips" hidden>Record trips from phone</button>
+      <p id="phone-trip-status" hidden></p>
+      <label>Place <select id="save-place"></select></label>
+      <div class="arow"><button id="pin-here">Save here</button><button id="forget-pin">Forget</button></div>
+      <p id="pin-result"></p>
+    </div>
+    <div class="apad">
+      <div class="akicker">EV PROFILE · PLANNING</div>
+      <label>Usable capacity · kWh<input id="ev-cap" type="number" min="1" max="250" step="0.1" placeholder="Enter"></label>
+      <label>Typical mi/kWh<input id="ev-eff" type="number" min="0.5" max="12" step="0.1"></label>
+      <label>Target reserve · %<input id="ev-res" type="number" min="0" max="90"></label>
+      <label>Manual charge · %<input id="ev-soc" type="number" min="0" max="100" placeholder="Optional"></label>
+      <p id="profile-note">Manual charge expires after 30 minutes. It never counts as measured energy.</p>
+      <div class="arow abottom"><button id="save-ev" class="primary">Save settings</button><button data-desk="summary">View trip</button></div>
+    </div>
+  </div>
+  <div class="apair" id="desk-energy" hidden>
+    <div class="apad">
+      <div class="akicker" id="eff-route"></div><h1>Measured mi/kWh</h1>
+      <div id="eff-chart"></div><p id="eff-chart-note"></p>
+    </div>
+    <div class="apad">
+      <div class="akicker">SAME DIRECTION · PRIOR 8 TRIPS</div><h1 id="eff-result"></h1>
+      <dl class="alist"><dt>Selected trip</dt><dd id="eff-now"></dd><dt>Prior median</dt><dd id="eff-prior"></dd><dt>Used</dt><dd id="eff-used"></dd></dl>
+      <p id="eff-note"></p>
+      <button class="abottom" data-desk="summary">Back to trip</button>
+    </div>
+  </div>
+ </div>
+
+</section>
+
+<section id="p-game" class="page game" hidden>
+ <div class="atlas-page" id="atlas-desk">
+  <div class="arow atabs"><button class="chosen" data-atlas="map">Atlas</button><button data-atlas="score">Spotting</button><button data-atlas="prizes">Collection</button><button data-atlas="games">Games</button><button id="fleet-launch" hidden>✦ Fleet Duel ↗</button><b id="balance">0 points</b></div>
+  <div class="apair" id="atlas-map">
+    <div class="mapbox"><canvas id="coverage-chart" width="800" height="535"></canvas><div id="radar-beam"></div><div class="maptag">RIVERSIDE &nbsp; / &nbsp; ATLAS</div></div>
+    <div class="apad">
+      <div class="akicker" id="atlas-total"></div><h1 id="atlas-title">Your map</h1>
+      <p id="atlas-note"></p><div id="patches"></div>
+      <div class="arow abottom"><button id="atlas-toggle">Pause progress</button><button id="atlas-clear">Erase map</button></div>
+    </div>
+  </div>
+  <div class="apair" id="atlas-score" hidden>
+    <div class="apad">
+      <div class="akicker" id="round-id"></div><h1>You vs. RD01</h1>
+      <div id="spot-grid"></div><p id="last-round"></p>
+    </div>
+    <div class="apad"><div class="akicker">NEXT FIVE ELIGIBLE TRIPS</div>
+      <label>Your pick<select id="spot-mine"></select></label>
+      <label>RD01<select id="spot-bot"></select></label>
+      <p>One hit per category per trip. Only confident matches in the normal view count. No photos or plates saved.</p><p id="spot-note"></p>
+      <button id="spot-set" class="abottom">Set picks</button>
+    </div>
+  </div>
+  <div class="apair" id="atlas-prizes" hidden>
+    <div class="apad"><div class="akicker">AFT WINDOW</div><h1>Dusk over Riverside</h1>
+      <div id="dusk-art"><i></i></div><p id="prize-note"></p>
+      <button id="dusk-set">Use Dusk</button></div>
+    <div class="apad"><div class="akicker">ARCADE · FINISH</div><h1>Pacific blue</h1>
+      <div class="fleet"><svg viewBox="0 0 240 90"><path d="M8 68L78 37L105 29L120 6L135 29L162 37L232 68L154 61L136 79L104 79L86 61Z" fill="#407cd4" stroke="#98deff"/><path d="M120 16L107 50L120 64L133 50Z" fill="#b5eafa"/><path d="M23 65L100 49L87 55M217 65L140 49L153 55" fill="#e6fbff"/></svg></div>
+      <p id="blue-note"></p><button id="blue-set">Use blue</button></div>
+  </div>
+  <div class="apair" id="atlas-games" hidden>
+    <div class="apad"><div class="akicker">PARKED ARCADE</div><h1>Blockade Breaker</h1>
+     <div class="arcade-art" aria-hidden="true"><svg viewBox="0 0 520 230" fill="none" stroke="#80d9ff" stroke-width="1.6"><path d="M15 18h95m-95 6h60m-60 6h75m310 0h99m-80 6h80M32 71l62 42m-18-37 54 45m266-33 65-36m-62 88 67-20" opacity=".6"/><g stroke="#ffb42f"><path d="M192 89V67h26M301 67h26v22M192 116v22h26m83 0h26v-22"/><circle cx="260" cy="103" r="38" stroke-dasharray="2 6"/></g><path fill="#114365" d="M217 115l30-14 13-17 13 17 30 14-34-5-9 6-9-6Z"/><path d="M139 198l49-13 42-4 30-21 30 21 42 4 49 13-99-5-22 11-22-11Z" fill="#062035"/></svg></div>
+      <p>Slip through the blockade. Balance shields, repairs and jump power. Arcade scores stay separate from trips.</p><p id="arcade-note"></p>
+      <button id="play-blockade" class="primary abottom">Start Blockade</button>
+    </div>
+    <div class="apad"><div class="akicker">VOICE · PARKED PREVIEW</div><h1>Signal check</h1>
+      <p id="trivia-line">Short science questions. Say “Droid, true” or “Droid, false.” Take as long as you like.</p>
+      <div class="arow"><button id="quiz-go">Start trivia</button><button id="quiz-end">End trivia</button></div>
+      <div class="arow"><button id="quiz-yes">True</button><button id="quiz-no">False</button></div>
+      <p>Passenger games run independently on a second screen.</p></div>
+  </div>
+  <div id="atlas-quiet" hidden>Collection saved locally. Detailed reveals and games wait for confirmed Park.</div>
+ </div>
+
+ <div class="panel game-view"><canvas id="game-canvas"></canvas>
+  <p id="game-audio" class="game-audio" hidden>Audio only.<br>The game screen comes back when the car stops.</p></div>
+ <div class="panel col">
+  <div class="bar"><button id="close-arcade" class="mode">‹ ATLAS</button><span id="game-lock" class="pill none">NO GAME</span></div>
+  <dl class="rows"><dt>SCORE</dt><dd id="game-score">—</dd><dt>BEST</dt><dd id="game-best">0</dd></dl>
+  <h3 id="game-shields-label" class="sub">SHIELDS</h3><div class="meter"><i id="game-shields"></i></div>
+  <p id="game-wave" class="game-wave">—</p>
+  <div class="three"><button id="game-space" type="button" class="btn">BLOCKADE</button><button id="game-traffic" type="button" class="btn" hidden disabled>CAR HUNT</button><button id="game-end" type="button" class="btn">END</button></div>
+  <ul class="steps grow game-help" id="game-help">
+   <li class="intro">Start Blockade or return to Atlas.</li>
+   <li class="space-help"><b>Blockade</b> · "break left" · "shields front" · "repair" · "punch it"</li>
+   <li class="hunt-help"><b>Car Hunt</b> · "target the blue car" · "next target"</li>
+   <li class="playing">"lock on" · "fire" · "status" · <b>"RD, end game"</b></li>
+   <li id="follow-help" hidden>Parked with head controls · "follow it" · "stop following"</li>
+  </ul>
+ </div>
+</section>
+
+<section id="p-vehicle" class="page" aria-label="Vehicle" hidden>
+ <div id="v-tabs" aria-label="Vehicle screens">
+  <button data-v="overview">Overview</button><button data-v="live">Telemetry</button>
+  <button data-v="power">Power</button><button data-v="service">Service</button>
+  <button data-v="pilot">Driver</button><button data-v="sight">Sightline</button>
+  <button data-v="recap">Debrief</button><button data-v="check">Startup</button>
+  <button data-v="adapter" id="v-obd">OBD</button>
+ </div>
+ <div id="v-content"></div>
+ <div id="v-hardware" hidden>
+ <div class="panel col">
+  <div class="bar"><button id="car-desk" class="mode">‹ OBD</button><span id="car-state" class="pill none">NO CAR LINK</span></div>
+  <p id="car-setup" class="foot" hidden></p>
+  <dl class="rows" id="car-data"><dt>GEAR</dt><dd id="car-gear">—</dd><dt>SPEED</dt><dd id="car-speed">—</dd><dt>DRIVER DOOR</dt><dd id="car-door">—</dd><dt>LOCKED</dt><dd id="car-locked">—</dd></dl>
+  <p class="foot" id="watch-cue">Waiting for vehicle signals</p>
+  <button class="btn" id="sim-watch" type="button" hidden>SIM AUTO LOOK · OFF</button>
+  <h3 class="sub">SLEEP WATCH <strong id="watch-sum"></strong></h3>
+  <ul id="watch-list" class="events grow"></ul>
+  <p class="foot">Read only · Vehicle controls are unavailable.</p>
+ </div>
+ <div class="panel col">
+  <div class="bar"><h2 class="tab">CAR DONGLE</h2><span id="car-link">—</span></div>
+  <dl id="car-details" class="rows wide"><dt>Dongle</dt><dd id="car-dongle">—</dd><dt>Bluetooth link</dt><dd id="car-bt">—</dd></dl>
+  <div class="three" id="car-buttons"><button id="car-search" type="button" class="btn">SEARCH</button><button id="car-test" type="button" class="btn">TEST</button><button id="car-forget" type="button" class="btn">FORGET</button></div>
+  <p id="car-hint" class="foot">—</p>
+  <ul id="car-list" class="steps grow"></ul>
+ </div>
+ </div>
+ <div id="v-dialog" role="dialog" aria-modal="true" aria-label="Vehicle settings" hidden></div>
+ <div id="v-notice" role="status" hidden></div>
+</section>
+</main>
+
+<div id="guard-view" role="button" aria-label="RD01 is on guard. Tap for controls" hidden>
+ <div id="guard-text"><h1 id="guard-title">On guard</h1><p id="guard-watch"></p><p id="guard-note"></p></div>
+ <span id="guard-time"></span><ul id="guard-log"></ul><span id="guard-hint">Tap for controls</span>
+ <div id="guard-stage"><div id="guard-sweep"><i></i><b></b></div>
+  <svg viewBox="-400 -400 800 800" aria-hidden="true">
+   <g class="rings"><circle r="396"/><circle r="300"/><circle r="204"/><path d="M0-396V-372M0 396V372M-396 0H-372M396 0H372"/></g>
+   <g class="car"><g><path d="M0-201C35-201 60-197 72-184C84-170 88-150 89-120L90 40C90 100 88 150 82 176C76 192 50 199 0 199"/>
+    <path d="M0-126C34-126 58-120 72-108L63-62C42-70 22-73 0-73"/><path d="M63-62L66 96C44 104 22 106 0 106"/>
+    <path d="M78-92L82-20 80 40 74 92 70 30 68-54Z"/><path d="M74-4H82M73 44H80"/>
+    <path d="M66 112C46 120 22 122 0 122M74 158C52 168 26 170 0 170M66 112L74 158"/>
+    <path d="M90-88L108-82C111-74 109-68 104-66L90-70"/><path d="M36-128L44-186"/>
+    <path class="lamp" d="M56-190C68-186 76-176 80-160L70-164C66-174 62-180 54-183Z"/><path class="lamp" d="M80 160L76 180 54 188"/>
+    <rect x="4" y="-198" width="20" height="8" rx="4"/></g><g transform="scale(-1 1)"><path d="M0-201C35-201 60-197 72-184C84-170 88-150 89-120L90 40C90 100 88 150 82 176C76 192 50 199 0 199"/>
+    <path d="M0-126C34-126 58-120 72-108L63-62C42-70 22-73 0-73"/><path d="M63-62L66 96C44 104 22 106 0 106"/>
+    <path d="M78-92L82-20 80 40 74 92 70 30 68-54Z"/><path d="M74-4H82M73 44H80"/>
+    <path d="M66 112C46 120 22 122 0 122M74 158C52 168 26 170 0 170M66 112L74 158"/>
+    <path d="M90-88L108-82C111-74 109-68 104-66L90-70"/><path d="M36-128L44-186"/>
+    <path class="lamp" d="M56-190C68-186 76-176 80-160L70-164C66-174 62-180 54-183Z"/><path class="lamp" d="M80 160L76 180 54 188"/>
+    <rect x="4" y="-198" width="20" height="8" rx="4"/></g></g>
+   <g class="top"><circle r="46"/><circle r="29"/><circle r="11"/></g>
+  </svg></div>
+</div>
+<div id="standby-view" hidden><i></i><h1>RD01 on standby</h1><p>Microphone paused · Waiting for the droid</p><b>Tap to wake</b></div>
+<div id="statusbar"><span><b id="status-word">STATUS</b> · <i id="status-text">Starting</i></span><span id="command-result"></span><span id="status-right"></span></div>
+
+<nav>
+ <div class="tabs">
+  <button type="button" data-page="bridge" class="sel"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M2 16a10 10 0 0 1 20 0zM1 20h22"/><circle cx="12" cy="11" r="2.1"/></svg>BRIDGE</button><button type="button" id="maps-tab"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M3 5 9 2l6 3 6-3v17l-6 3-6-3-6 3ZM9 2v17m6 3V5"/></svg>MAPS</button><button type="button" data-page="head"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M6 19A9 9 0 1 1 18 19M12 3v4M3 12h4M17 12h4M12 16l4-7"/><circle cx="12" cy="16" r="1.6"/></svg>HEAD</button><button type="button" data-page="vision"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M1.5 12Q12-3 22.5 12Q12 27 1.5 12Z"/><circle cx="12" cy="12" r="3.1"/></svg>VISION</button><button type="button" data-page="health"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>HEALTH</button><button type="button" data-page="link"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M9 15l6-6M10 6l2-2a5.65 5.65 0 0 1 8 8l-2 2M14 18l-2 2a5.65 5.65 0 1 1-8-8l2-2"/></svg>LINK</button><button type="button" data-page="vehicle"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M3 10l2-5h14l2 5M2 12l2-2h16l2 2v6H2zM4 18v2M20 18v2M5 14h2m10 0h2"/></svg>VEHICLE</button><button type="button" data-page="game"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M6 3v18l14-9Z"/></svg>PLAY</button>
+ </div>
+ <button id="behavior-stop" aria-label="Stop head and disable vehicle motion" type="button" hidden><svg class="glyph" viewBox="0 0 24 24"><path d="M7 2h10l5 5v10l-5 5H7l-5-5V7zM9 9h6v6H9z"/></svg><span>MOTION ON<small>Tap to stop</small></span></button>
+ <button id="deck-power" type="button"><svg class="glyph" viewBox="0 0 24 24"><path d="M12 2v9M6 5a9 9 0 1 0 12 0"/></svg><span><b id="power-label">AUTO ON</b><small id="power-detail">Waiting for car</small></span></button>
+ <div class="always"><button id="disable" type="button">MOTOR OFF</button><button id="lamp-off-2" type="button">LAMP OFF</button></div>
+ <button id="stop" type="button" class="halt"><i></i>HALT DROID</button>
+</nav>
+<script type="module" src="/app.mjs"></script>
+</body>
+</html>

@@ -20,6 +20,10 @@ The full legal text is what counts, not this summary. For anything commercial, a
 
 Some footprints in `circuit-board/kicad/Parts.pretty` come from the [KiCad library](https://www.kicad.org/libraries/license/). Those keep the KiCad library license (CC BY-SA 4.0 with KiCad's exception for circuit designs).
 
+The software uses map data, libraries and drivers made by others. Each keeps its own license: see the list in [software/README.md](software/README.md#made-by-others). The map data is © OpenStreetMap contributors, under the Open Database License.
+
+The BMW i3 in the 3D renders and in the app is [a model by designstation97](https://cults3d.com/en/3d-model/various/bmw-i3), listed by its seller under GPL-3.0.
+
 BMW and i3 are trademarks of BMW AG. Product names in the lists belong to their makers. This is a private hobby project with no connection to any of them.
 
 ## No warranty
