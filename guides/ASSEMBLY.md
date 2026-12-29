@@ -176,13 +176,29 @@ Its shape follows a roof curve estimated from photos. **Check it on your car bef
 ![roof mount from below](pictures/roof-mount.png)
 
 1. Glue the four `ROOF_SEAT_I3_..._r7` pieces into one ring on a flat surface. The keys go straight down into their pockets.
-2. Glue one magnet into each pocket, countersunk side out, no glue on its face. Let it cure fully.
+2. Drill one 3.5 mm hole in the middle of each magnet pocket's ceiling, square to it: right through in the two front pieces, 10 mm deep in the two rear pieces.
+   Glue one magnet into each pocket, countersunk side out, no glue on its face. **While the glue is still wet**, put one M4 x 10 countersunk screw through the magnet into the hole, snug only, so that the glue hardens round the screw as well. Never use a longer screw: in the front pieces it would come out on top. The screw head has to sit below the magnet's face. Let it cure fully.
+   We advise the screws because one of our four magnets came out of its pocket when we took the droid off.
 3. Eight M3 x 18 from below through the mount and the shell into the deck. The USB cable lies in its groove and leaves at the rear.
 4. Steel discs on the magnets, tape on the discs, liners still on. Set the droid on the roof. No plastic may touch the paint: only the four discs carry it.
-5. The droid comes off with a 16 degree turn, front toward the car's left. Check that it can turn that far without touching the antenna fin or the sunroof. The front tip of the fin has to be at least 167 mm behind the center of the droid. Mark the place.
+5. The mount has slots for a 16 degree turn, front toward the car's left. Check that it can turn that far without touching the antenna fin or the sunroof. The front tip of the fin has to be at least 167 mm behind the center of the droid. Mark the place.
 6. Clean the paint as the tape maker says. Liners off, set the droid down on its marks. The tape needs firm pressure and **72 hours** at 10 °C (50 °F) or more to reach full strength.
 7. **Lock:** M3 x 18 into the hole just in front of the front-left magnet, snug.
 
-**To take it off:** unplug the cable. Take the lock screw out and turn it into the second hole beside it; that breaks the magnets' first grip. Turn the droid counterclockwise seen from above until it stops, then lift. Never pull straight up without turning.
+### Taking it off
+
+The mount was drawn to come off with a 16 degree turn. **On our car the magnets held too well for that.** What worked is one wedge, one magnet at a time. Print the three files in [`print/6-roof-removal-tools`](../print/6-roof-removal-tools) before you need them.
+
+![taking the droid off with a wedge](pictures/roof-removal.png)
+
+1. Unplug the cable and take the lock screw out. Close the sunroof. Work on a cool roof. Wipe the roof and the sheets clean: grit scratches paint.
+2. Check the gap: two bank cards on top of each other (1.5 mm) have to slide under the ring beside a magnet. If they do not, do not force the wedge in.
+3. Push a slip sheet under the ring at the first magnet, its slot round the steel disc. Tape its outer end to the roof. Rub candle wax on the slope of the wedge, not on the side that touches the sheet.
+4. Push the wedge in on top of the sheet, one leg on each side of the disc, a little at a time, until the corner comes up. Stop if the roof skin moves with it.
+5. Put a spacer between the wedge's legs, the end marked 3 first, until its grip touches the ring. Pull the wedge out. The corner stays up.
+6. Go on to the **next** magnet in a circle, never to the opposite one.
+7. With all four corners on spacers, lift the droid straight up and well away from the discs. If it still holds, go round once more with the ends marked 4.
+
+Keep your fingers out from under the ring the whole time. If a magnet stays behind on its disc, slide it off sideways and glue and screw it back into its pocket.
 
 **To put it back:** both holes empty. Set it down turned 16 degrees, turn it clockwise until it stops, then the lock screw.

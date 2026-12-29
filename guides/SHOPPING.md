@@ -64,6 +64,7 @@ Ready-crimped wires for the XH and GH plugs save a lot of trouble if you do not 
 | M3 x 10 socket cap | 4 | dome |
 | M3 x 16 socket cap | 1 | tube collar |
 | M3 x 18 socket cap | 13 | roof mount 8, motor holder 4, lock 1 |
+| M4 x 10 countersunk, stainless | 4 | through the four roof magnets, never longer |
 | M3 x 20 socket cap | 2 | clamp halves |
 | M3 nut | 3 | clamp 2, collar 1 |
 | M4 x 22 socket cap, head under 12 mm | 4 | tube support |

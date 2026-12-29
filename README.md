@@ -143,7 +143,22 @@ One of each file. **ASA for everything except `M_WIPER_TPU_P3`, which is TPU.** 
 
 Helpers for the build, not parts of the droid: `TUBE_CUT_DRILL_GUIDE`, `SHAFT_CUT_GUIDE`, `BEARING_DRIVER_INNER`, `BEARING_DRIVER_OUTER`, `BASE_LIP_FORMER`.
 
+### 6. Tools to take the droid off the roof
+
+Print these before you mount the droid. ASA, flat side down as saved, 0.2 mm layers, no support.
+
+| File | What it is | Settings |
+|---|---|---|
+| `ROOF_WEDGE_SINGLE` | one wedge, used at one magnet after the other | 6 walls, 40 % infill, 3 mm brim |
+| `ROOF_SPACERS_4` | four spacers that keep a lifted corner up | same |
+| `ROOF_SLIP_SHEETS_2` | two thin sheets that protect the paint, one is a spare | 0.4 mm thick, no brim |
+
+How to use them: [assembly guide, chapter 11](guides/ASSEMBLY.md#11-roof-mount-for-the-bmw-i3-only).
+
 ## What we learned
+
+- **The roof magnets hold very well.** We could not twist the droid off by hand. The wedge and spacers above took it off, one magnet at a time.
+- **Screw the magnets in while the glue is still wet.** One of our four magnets came out of its pocket when the droid came off. The other three stayed in.
 
 - **Large ASA parts warp a little, and this version has tight fits.** The two shell halves did not meet exactly on center.
 - **The dome touched the shell.** We trimmed some plastic and put washers under the dome.
